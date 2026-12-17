@@ -1,806 +1,583 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hello Robo - Kids AI & Fun Lab</title>
+  <title>Hello Robo — Kids AI Learning App</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #162036;
-      --card-2: #1e2b47;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg-grad: radial-gradient(circle at top left, #1e293b, #0f172a 55%, #020617);
+      --glass-bg: rgba(30, 41, 59, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #818cf8;
-      --gold: #facc15;
-      --green: #34d399;
-      --pink: #f472b6;
-      --radius: 20px;
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(15, 23, 42, 0.82);
     }
+
+    body[data-theme="sky"] {
+      --bg-grad: radial-gradient(circle at top right, #e0f2fe, #bae6fd 50%, #f0f9ff);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(14, 165, 233, 0.25);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #2563eb;
+      --card-shadow: 0 10px 28px rgba(2, 132, 199, 0.15);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    body[data-theme="emerald"] {
+      --bg-grad: radial-gradient(circle at top left, #064e3b, #022c22 60%, #011f18);
+      --glass-bg: rgba(6, 78, 59, 0.52);
+      --glass-border: rgba(52, 211, 153, 0.24);
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(2, 44, 34, 0.86);
+    }
+
+    body[data-theme="sunset"] {
+      --bg-grad: radial-gradient(circle at top left, #451a03, #271002 55%, #1c0a00);
+      --glass-bg: rgba(120, 53, 15, 0.38);
+      --glass-border: rgba(251, 191, 36, 0.28);
+      --text-main: #fffbeb;
+      --text-muted: #fde68a;
+      --accent: #fbbf24;
+      --accent-2: #fb923c;
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --nav-bg: rgba(39, 16, 2, 0.88);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Devanagari', 'Noto Sans Bengali', sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
-      color: var(--text);
       min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
       padding-bottom: 92px;
       overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+
+    body.kid-mode {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+      font-size: 1.07rem;
+    }
+
+    .glass {
+      background: var(--glass-bg);
       backdrop-filter: blur(14px);
-      background: rgba(11, 17, 32, 0.85);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px 10px;
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
     }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+
+    .bottom-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--glass-border);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
-    }
-    .brand h1 {
-      font-size: 1.15rem;
-      margin: 0;
-      letter-spacing: 0.2px;
-      background: linear-gradient(90deg, #38bdf8, #a78bfa, #facc15);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .brand p {
-      margin: 0;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .star-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .lang-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .lang-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 4px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lang-btn.active {
+
+    .accent-grad {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0f172a;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    .section { display: none; animation: fadeIn 0.25s ease; }
-    .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .hero {
-      background: linear-gradient(145deg, rgba(56,189,248,0.16), rgba(129,140,248,0.16));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .hero-robo {
-      width: 96px;
-      height: 96px;
-      flex-shrink: 0;
-      animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-    .hero h2 { margin: 0 0 6px; font-size: 1.15rem; }
-    .hero p { margin: 0; font-size: 0.88rem; color: #cbd5e1; line-height: 1.45; }
-
-    .speak-btn {
-      margin-top: 10px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+    .accent-text {
       color: var(--accent);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
-    }
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .badge {
-      background: rgba(129, 140, 248, 0.2);
-      color: #c7d2fe;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; color: #fff; }
-    .card p { margin: 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; }
-    .diagram-box {
-      margin-top: 12px;
-      background: #0f172a;
-      border: 1px dashed rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      text-align: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .diag-step {
-      flex: 1;
-      min-width: 75px;
-      background: rgba(30, 41, 59, 0.8);
-      padding: 10px 6px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-    }
-    .diag-step span { display: block; font-size: 1.6rem; margin-bottom: 4px; }
-    .diag-arrow { color: var(--gold); font-weight: 900; font-size: 1.1rem; }
-
-    /* Quiz */
-    .quiz-q { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; line-height: 1.45; }
-    .quiz-opts { display: grid; gap: 10px; }
-    .quiz-opt {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .quiz-opt.correct { background: rgba(52, 211, 153, 0.25); border-color: var(--green); color: #d1fae5; }
-    .quiz-opt.wrong { background: rgba(244, 114, 182, 0.22); border-color: var(--pink); color: #fce7f3; }
-    .quiz-feedback {
-      margin-top: 12px;
-      font-weight: 700;
-      min-height: 24px;
-      color: var(--gold);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0f172a;
-      border: none;
-      border-radius: 14px;
-      padding: 11px 18px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      margin-top: 10px;
+    .muted-text {
+      color: var(--text-muted);
     }
 
-    /* Drawing Pad */
-    #drawCanvas {
-      width: 100%;
-      height: 290px;
-      background: #0f172a;
-      border: 2px solid rgba(56, 189, 248, 0.4);
-      border-radius: 18px;
-      touch-action: none;
-      display: block;
+    /* Mascot Floating & Eye Blink */
+    @keyframes floatRobo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
     }
-    .tool-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
+    .robo-float {
+      animation: floatRobo 3.2s ease-in-out infinite;
     }
-    .color-dots { display: flex; gap: 8px; }
-    .color-dot {
-      width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+    @keyframes eyeGlow {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      48% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.25; transform: scaleY(0.15); }
+      52% { opacity: 1; transform: scaleY(1); }
     }
-    .color-dot.active { border-color: #fff; transform: scale(1.15); }
-    .btn-ghost {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+    .robo-eye {
+      transform-origin: center;
+      animation: eyeGlow 4.5s infinite;
     }
 
-    /* Memory Game */
-    .mem-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .mem-card {
-      aspect-ratio: 1;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      font-size: 1.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-      user-select: none;
-    }
-    .mem-card.flipped, .mem-card.matched {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--accent);
-      transform: scale(1.03);
-    }
-    .mem-card.matched {
-      background: rgba(52, 211, 153, 0.22);
-      border-color: var(--green);
-    }
-
-    /* Bottom Nav */
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      z-index: 50;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
+    /* ==================== 3D GLOSSY ANIMATED ROBOT LOGO ==================== */
+    .robo-3d-stage {
+      perspective: 900px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      justify-content: center;
       cursor: pointer;
-      padding: 4px 2px;
+      user-select: none;
+      padding: 8px 0 6px;
     }
-    .nav-btn span.ico { font-size: 1.25rem; }
-    .nav-btn.active { color: var(--accent); }
+
+    .robo-3d-wrap {
+      position: relative;
+      width: 128px;
+      height: 138px;
+      transform-style: preserve-3d;
+      animation: robo3DFloat 3.6s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .robo-3d-stage:hover .robo-3d-wrap,
+    .robo-3d-stage.is-tapped .robo-3d-wrap {
+      animation-play-state: paused;
+      transform: translateY(-10px) rotateX(8deg) rotateY(-12deg) scale(1.06);
+    }
+
+    .robo-3d-wrap.is-bouncing {
+      animation: roboBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes robo3DFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-6deg) rotateX(2deg); }
+      50% { transform: translateY(-11px) rotateY(6deg) rotateX(-2deg); }
+    }
+
+    @keyframes roboBounce {
+      0% { transform: scale(1) translateY(0); }
+      30% { transform: scale(0.92, 1.08) translateY(-16px) rotateZ(-4deg); }
+      60% { transform: scale(1.06, 0.94) translateY(2px) rotateZ(3deg); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Antenna & Glowing 3D Orb */
+    .robo-3d-antenna {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .robo-3d-orb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fde047 35%, #f59e0b 75%, #b45309 100%);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 0 28px rgba(56, 189, 248, 0.45);
+      animation: orbPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes orbPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.8), 0 0 22px rgba(56, 189, 248, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 20px rgba(251, 191, 36, 1), 0 0 36px rgba(56, 189, 248, 0.65); transform: scale(1.1); }
+    }
+    .robo-3d-stem {
+      width: 7px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #475569 0%, #e2e8f0 40%, #64748b 100%);
+      margin-top: -2px;
+    }
+
+    /* Metallic 3D Side Ears */
+    .robo-3d-ear {
+      position: absolute;
+      top: 52px;
+      width: 18px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #64748b 35%, #334155 75%, #0f172a 100%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.65), 0 6px 12px rgba(0,0,0,0.45);
+      z-index: 1;
+    }
+    .robo-3d-ear::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    }
+    .robo-3d-ear.left { left: 2px; transform: rotateZ(-3deg); }
+    .robo-3d-ear.left::after { left: 3px; }
+    .robo-3d-ear.right { right: 2px; transform: rotateZ(3deg); }
+    .robo-3d-ear.right::after { right: 3px; }
+
+    /* Glossy Ceramic/Metallic 3D Head */
+    .robo-3d-head {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 82px;
+      border-radius: 34px 34px 28px 28px;
+      background:
+        radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 22%, transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(99, 102, 241, 0.65) 0%, transparent 55%),
+        linear-gradient(145deg, #f8fafc 0%, #cbd5e1 38%, #64748b 78%, #334155 100%);
+      box-shadow:
+        inset 0 6px 12px rgba(255, 255, 255, 0.9),
+        inset 0 -10px 18px rgba(15, 23, 42, 0.45),
+        0 14px 28px rgba(2, 6, 23, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .robo-3d-head::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 16px;
+      width: 44px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.05));
+      filter: blur(0.6px);
+      transform: rotate(-4deg);
+    }
+
+    /* Deep Glossy 3D Visor */
+    .robo-3d-visor {
+      position: relative;
+      width: 78px;
+      height: 46px;
+      border-radius: 18px;
+      background:
+        linear-gradient(160deg, #0f172a 0%, #020617 65%, #1e1b4b 100%);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.95),
+        inset 0 -2px 6px rgba(56, 189, 248, 0.35),
+        0 2px 5px rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .robo-3d-visor::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -10px;
+      width: 60px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    /* Glowing Cyan 3D Eyes */
+    .robo-3d-eyes {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 2px;
+    }
+    .robo-3d-eye {
+      width: 15px;
+      height: 17px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 38% 32%, #e0f2fe 0%, #38bdf8 48%, #0284c7 100%);
+      box-shadow: 0 0 12px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.7);
+      position: relative;
+      animation: eyeGlow 4.2s infinite;
+    }
+    .robo-3d-eye::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    /* Cute Glowing Smile */
+    .robo-3d-smile {
+      width: 22px;
+      height: 7px;
+      border-bottom: 3px solid #34d399;
+      border-radius: 0 0 999px 999px;
+      filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.85));
+    }
+
+    /* Mini 3D Neck / Collar Glow */
+    .robo-3d-neck {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 16px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.55), 0 6px 14px rgba(56, 189, 248, 0.45);
+      z-index: 2;
+    }
+
+    /* Ambient Floor Shadow Scaling with Float */
+    .robo-3d-shadow {
+      width: 82px;
+      height: 14px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.65) 0%, rgba(56, 189, 248, 0.25) 45%, transparent 75%);
+      animation: shadowScale 3.6s ease-in-out infinite;
+    }
+    @keyframes shadowScale {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(0.76); opacity: 0.45; }
+    }
+
+    /* Compact 3D Mini Logo in Top App Bar */
+    .robo-mini-3d {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 28% 22%, #ffffff 0%, #cbd5e1 45%, #475569 100%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.85), 0 4px 10px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .robo-mini-3d-visor {
+      width: 28px;
+      height: 18px;
+      border-radius: 7px;
+      background: #020617;
+      border: 1px solid rgba(56,189,248,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: inset 0 2px 4px #000;
+    }
+    .robo-mini-3d-eye {
+      width: 5px;
+      height: 6px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+      animation: eyeGlow 4.2s infinite;
+    }
+
+    /* Memory Card Flip */
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .mem-card.flipped {
+      transform: scale(1.04);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .mem-card.matched {
+      opacity: 0.72;
+      transform: scale(0.96);
+      border-color: #22c55e;
+    }
+
+    /* Smooth View Fade */
+    .view-section {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Certificate Print Styling */
+    @media print {
+      body * { visibility: hidden; }
+      #cert-printable, #cert-printable * { visibility: visible; }
+      #cert-printable {
+        position: fixed;
+        inset: 0;
+        background: #fff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        border: 8px solid #f59e0b !important;
+        z-index: 9999;
+      }
+    }
   </style>
 </head>
-<body>
+<body data-theme="night" class="kid-mode">
 
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <img src="icon-192.png" alt="Hello Robo" />
-      <div>
-        <h1 id="appTitle">Hello Robo</h1>
-        <p id="appSubtitle">AI & Fun Learning Lab</p>
-      </div>
-    </div>
-    <div class="star-pill">⭐ <span id="starCount">0</span></div>
-  </div>
-  <div class="lang-bar">
-    <button class="lang-btn active" onclick="setLang('re')">Roman Eng</button>
-    <button class="lang-btn" onclick="setLang('en')">English</button>
-    <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
-    <button class="lang-btn" onclick="setLang('bn')">বাংলা</button>
-  </div>
-</header>
-
-<main>
-  <!-- LEARN TAB -->
-  <section id="tab-learn" class="section active">
-    <div class="hero">
-      <img src="icon-512.png" alt="Hello Robo Character" class="hero-robo" />
-      <div>
-        <h2 id="heroGreeting">Hi Friend! Main hoon Hello Robo!</h2>
-        <p id="heroDesc">Chalo aasaan diagrams aur games ke sath AI aur nayi cheezein seekhein!</p>
-        <button class="speak-btn" onclick="speakHero()" id="btnSpeak">🔊 Suno (Listen)</button>
-      </div>
-    </div>
-    <div id="lessonsContainer"></div>
-  </section>
-
-  <!-- QUIZ TAB -->
-  <section id="tab-quiz" class="section">
-    <div class="card">
-      <div class="card-header">
-        <span class="badge" id="quizBadge">Robo Challenge</span>
-        <span id="quizCounter" style="color:var(--muted);font-size:0.85rem;">1 / 4</span>
-      </div>
-      <div class="quiz-q" id="quizQuestion"></div>
-      <div class="quiz-opts" id="quizOptions"></div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-      <button class="btn-primary" id="quizNextBtn" onclick="nextQuiz()" style="display:none;">Next →</button>
-    </div>
-  </section>
-
-  <!-- DRAW TAB -->
-  <section id="tab-draw" class="section">
-    <div class="card">
-      <div class="card-header">
-        <h3 id="drawTitle" style="margin:0;">Magic Slate</h3>
-        <span class="badge">Draw & Trace</span>
-      </div>
-      <p id="drawDesc" style="margin-bottom:10px;">Ungli se Robo, A-B-C, ya koi bhi shape banao!</p>
-      <canvas id="drawCanvas"></canvas>
-      <div class="tool-row">
-        <div class="color-dots">
-          <div class="color-dot active" style="background:#38bdf8" onclick="setColor('#38bdf8', this)"></div>
-          <div class="color-dot" style="background:#facc15" onclick="setColor('#facc15', this)"></div>
-          <div class="color-dot" style="background:#34d399" onclick="setColor('#34d399', this)"></div>
-          <div class="color-dot" style="background:#f472b6" onclick="setColor('#f472b6', this)"></div>
-          <div class="color-dot" style="background:#ffffff" onclick="setColor('#ffffff', this)"></div>
+  <!-- TOP APP BAR -->
+  <header class="sticky top-0 z-40 glass border-x-0 border-t-0 px-3 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="robo-mini-3d" onclick="triggerRoboBounce(null)" title="Hello Robo">
+        <div class="robo-mini-3d-visor">
+          <span class="robo-mini-3d-eye"></span>
+          <span class="robo-mini-3d-eye"></span>
         </div>
-        <button class="btn-ghost" onclick="clearCanvas()" id="btnClear">Clear</button>
+      </div>
+      <div class="truncate">
+        <h1 class="font-extrabold text-sm sm:text-base leading-tight tracking-tight">Hello Robo</h1>
+        <p class="text-[10px] muted-text leading-none">AI Learning App</p>
       </div>
     </div>
-  </section>
 
-  <!-- MEMORY GAME TAB -->
-  <section id="tab-game" class="section">
-    <div class="card">
-      <div class="card-header">
-        <h3 id="memTitle" style="margin:0;">Memory Match Game</h3>
-        <button class="btn-ghost" onclick="initMemory()" id="btnRestart">Restart</button>
-      </div>
-      <p id="memDesc">Ek jaise 2 cards dhoondho aur Stars jeeto!</p>
-      <div class="mem-grid" id="memGrid"></div>
-      <div class="quiz-feedback" id="memFeedback"></div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <!-- Language Switcher -->
+      <select id="langSelect" aria-label="Language Switcher"
+        class="glass text-[11px] font-semibold rounded-xl px-2 py-1.5 outline-none cursor-pointer">
+        <option value="roman" class="text-slate-900">Roman EN</option>
+        <option value="en" class="text-slate-900">English</option>
+        <option value="hi" class="text-slate-900">हिंदी</option>
+        <option value="bn" class="text-slate-900">বাংলা</option>
+      </select>
+
+      <!-- Kid / Parent Mode -->
+      <button id="modeToggle" onclick="toggleKidMode()" title="Kid / Parent Mode"
+        class="glass rounded-xl px-2 py-1.5 text-[11px] font-bold active:scale-95 transition">
+        🧒 Kid
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="soundToggle" onclick="toggleSound()" title="Mute / Unmute Sound"
+        class="glass rounded-xl w-8 h-8 flex items-center justify-center text-sm active:scale-95 transition">
+        🔊
+      </button>
     </div>
-  </section>
-</main>
+  </header>
 
-<nav>
-  <button class="nav-btn active" onclick="switchTab('learn', this)">
-    <span class="ico">📘</span><span id="navLearn">Seekho</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('quiz', this)">
-    <span class="ico">🎯</span><span id="navQuiz">Quiz</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('draw', this)">
-    <span class="ico">🎨</span><span id="navDraw">Slate</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('game', this)">
-    <span class="ico">🧩</span><span id="navGame">Game</span>
-  </button>
-</nav>
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-xl mx-auto px-3.5 pt-4 space-y-4">
 
-<script>
-const DATA = {
-  re: {
-    subtitle: "4-Language AI & Fun Lab",
-    heroGreeting: "Hi Dost! Main hoon Hello Robo! 🤖",
-    heroDesc: "Chalo rang-birange diagrams aur mazedaar games ke sath AI aur smart cheezein seekhein!",
-    btnSpeak: "🔊 Suno",
-    navLearn: "Seekho", navQuiz: "Quiz", navDraw: "Slate", navGame: "Game",
-    quizBadge: "Robo Challenge", next: "Agla Sawal →",
-    drawTitle: "Magic Drawing Slate", drawDesc: "Ungli se A-B-C, numbers, ya Robo ka chehra banao!", clear: "Saaf Karein",
-    memTitle: "Memory Match Game", memDesc: "Ek jaise 2 robo cards dhoondho aur ⭐ jeeto!", restart: "Phir se",
-    winMem: "Shabash! Saare jode mil gaye! +3 Stars ⭐",
-    correctMsg: "Wah! Bilkul sahi jawab! +1 ⭐",
-    wrongMsg: "Koi baat nahi, phir se koshish karo! 💪",
-    lessons: [
-      {
-        tag: "Chapter 1",
-        title: "AI Kya Hota Hai?",
-        text: "AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se seekhta hai!",
-        steps: [["👀","Dekhta hai"],["🧠","Seekhta hai"],["🤖","Jawab deta hai"]]
-      },
-      {
-        tag: "Chapter 2",
-        title: "Robo Kaise Sochta Hai?",
-        text: "Jab aap koi sawal poochte ho, Robo pehle usko padhta hai, phir apne dimag mein sahi jawab dhoondhta hai aur aapko aasaan bhasha mein batata hai.",
-        steps: [["🗣️","Sawal"],["⚙️","Sochta hai"],["💡","Sahi Jawab"]]
-      },
-      {
-        tag: "Chapter 3",
-        title: "Smart Dost Bano",
-        text: "AI aur Robo humari madad ke liye hain—padhai mein, drawing mein aur nayi kahaniyan banane mein. Par asli samajhdari hamesha insaan ke paas hoti hai!",
-        steps: [["🎨","Art"],["📚","Padhai"],["🌟","Aap Boss"]]
-      }
-    ],
-    quiz: [
-      { q: "AI (Artificial Intelligence) kahan rehta hai?", o: ["Computer / Phone mein", "Ped (Tree) par", "Paani ke andar"], a: 0 },
-      { q: "Robo nayi cheezein kaise seekhta hai?", o: ["Sone se", "Examples aur data se", "Chup rehne se"], a: 1 },
-      { q: "Kya humein AI ka istemal ache kaam ke liye karna chahiye?", o: ["Haan, bilkul!", "Nahi"], a: 0 },
-      { q: "Insaan ka dimag bada hai ya Robo ka?", o: ["Insaan ka asli dimag", "Sirf battery"], a: 0 }
-    ]
-  },
-  en: {
-    subtitle: "4-Language AI & Fun Lab",
-    heroGreeting: "Hi Friend! I am Hello Robo! 🤖",
-    heroDesc: "Let's learn AI and smart skills together with colorful diagrams and fun games!",
-    btnSpeak: "🔊 Listen",
-    navLearn: "Learn", navQuiz: "Quiz", navDraw: "Slate", navGame: "Game",
-    quizBadge: "Robo Challenge", next: "Next →",
-    drawTitle: "Magic Drawing Slate", drawDesc: "Use your finger to draw A-B-C, shapes, or Robo's face!", clear: "Clear",
-    memTitle: "Memory Match Game", memDesc: "Match two identical cards and win ⭐ stars!", restart: "Restart",
-    winMem: "Awesome! You matched them all! +3 Stars ⭐",
-    correctMsg: "Yay! Correct answer! +1 ⭐",
-    wrongMsg: "Nice try! Let's try again! 💪",
-    lessons: [
-      {
-        tag: "Chapter 1",
-        title: "What is AI?",
-        text: "AI is like a smart computer brain. Just like kids learn by seeing and listening, AI learns from lots of pictures and words!",
-        steps: [["👀","Sees"],["🧠","Learns"],["🤖","Helps"]]
-      },
-      {
-        tag: "Chapter 2",
-        title: "How Does Robo Think?",
-        text: "When you ask a question, Robo reads it carefully, finds the best answer, and explains it in simple words.",
-        steps: [["🗣️","Ask"],["⚙️","Thinks"],["💡","Answer"]]
-      },
-      {
-        tag: "Chapter 3",
-        title: "Be a Smart Creator",
-        text: "AI helps you study, draw, and imagine stories. Remember, you are always the boss with the real creative mind!",
-        steps: [["🎨","Create"],["📚","Study"],["🌟","You Lead"]]
-      }
-    ],
-    quiz: [
-      { q: "Where does AI live?", o: ["Inside computers & phones", "On a tree", "Under water"], a: 0 },
-      { q: "How does Robo learn new things?", o: ["By sleeping", "From examples & data", "By doing nothing"], a: 1 },
-      { q: "Should we use AI for good things?", o: ["Yes, always!", "No"], a: 0 },
-      { q: "Who has the real imagination?", o: ["Human brain", "Just a battery"], a: 0 }
-    ]
-  },
-  hi: {
-    subtitle: "4-भाषा AI और मजेदार लैब",
-    heroGreeting: "नमस्ते दोस्त! मैं हूँ हेलो रोबो! 🤖",
-    heroDesc: "चलो रंग-बिरंगे डायग्राम और मजेदार गेम्स के साथ AI और नई चीजें सीखें!",
-    btnSpeak: "🔊 सुनो",
-    navLearn: "सीखो", navQuiz: "क्विज़", navDraw: "स्लेट", navGame: "गेम",
-    quizBadge: "रोबो चैलेंज", next: "अगला सवाल →",
-    drawTitle: "जादुई स्लेट (Magic Slate)", drawDesc: "उंगली से क-ख-ग, A-B-C या रोबो का चेहरा बनाओ!", clear: "साफ करें",
-    memTitle: "मेमोरी मैच गेम", memDesc: "एक जैसे 2 कार्ड ढूंढो और ⭐ स्टार जीतो!", restart: "फिर से",
-    winMem: "शाबाश! सभी जोड़े मिल गए! +3 स्टार ⭐",
-    correctMsg: "वाह! बिल्कुल सही जवाब! +1 ⭐",
-    wrongMsg: "कोई बात नहीं, फिर से कोशिश करो! 💪",
-    lessons: [
-      {
-        tag: "अध्याय 1",
-        title: "AI क्या होता है?",
-        text: "AI एक स्मार्ट कंप्यूटर दिमाग है। जैसे बच्चे देखकर और सुनकर सीखते हैं, वैसे ही AI बहुत सारी फोटो और बातों से सीखता है!",
-        steps: [["👀","देखता है"],["🧠","सीखता है"],["🤖","मदद करता है"]]
-      },
-      {
-        tag: "अध्याय 2",
-        title: "रोबो कैसे सोचता है?",
-        text: "जब आप कोई सवाल पूछते हो, रोबो पहले उसे पढ़ता है, फिर अपने दिमाग में सही जवाब ढूंढता है और आसान भाषा में बताता है।",
-        steps: [["🗣️","सवाल"],["⚙️","सोचता है"],["💡","सही जवाब"]]
-      },
-      {
-        tag: "अध्याय 3",
-        title: "स्मार्ट दोस्त बनो",
-        text: "AI हमारी मदद के लिए है—पढ़ाई में, ड्राइंग में और कहानियां बनाने में। पर असली समझदारी हमेशा इंसान के पास होती है!",
-        steps: [["🎨","कला"],["📚","पढ़ाई"],["🌟","आप बॉस"]]
-      }
-    ],
-    quiz: [
-      { q: "AI कहाँ रहता है?", o: ["कंप्यूटर / फोन में", "पेड़ पर", "पानी में"], a: 0 },
-      { q: "रोबो नई चीजें कैसे सीखता है?", o: ["सोने से", "उदाहरण और डेटा से", "चुप रहने से"], a: 1 },
-      { q: "क्या हमें AI का इस्तेमाल अच्छे काम के लिए करना चाहिए?", o: ["हाँ, बिल्कुल!", "नहीं"], a: 0 },
-      { q: "असली कल्पना शक्ति किसके पास होती है?", o: ["इंसान के दिमाग के पास", "सिर्फ बैटरी के पास"], a: 0 }
-    ]
-  },
-  bn: {
-    subtitle: "৪-ভাষার AI ও মজার ল্যাব",
-    heroGreeting: "হ্যালো বন্ধু! আমি হ্যালো রোবো! 🤖",
-    heroDesc: "চলো রঙিন ডায়াগ্রাম আর মজার গেমের সাথে AI এবং নতুন জিনিস শিখি!",
-    btnSpeak: "🔊 শোনো",
-    navLearn: "শেখো", navQuiz: "কুইজ", navDraw: "স্লেট", navGame: "গেম",
-    quizBadge: "রোবো চ্যালেঞ্জ", next: "পরের প্রশ্ন →",
-    drawTitle: "জাদুর স্লেট (Magic Slate)", drawDesc: "আঙুল দিয়ে অ-আ-ক, A-B-C বা রোবোর ছবি আঁকো!", clear: "মুছে ফেলো",
-    memTitle: "মেমোরি ম্যাচ গেম", memDesc: "একই রকম ২টি কার্ড খুঁজে বের করো আর ⭐ জিতো!", restart: "আবার খেলো",
-    winMem: "দারুণ! সব জোড়া মিলে গেছে! +3 স্টার ⭐",
-    correctMsg: "বাহ! একদম সঠিক উত্তর! +1 ⭐",
-    wrongMsg: "কোনো ব্যাপার না, আবার চেষ্টা করো! 💪",
-    lessons: [
-      {
-        tag: "অধ্যায় ১",
-        title: "AI কী?",
-        text: "AI হলো একটি স্মার্ট কম্পিউটার মগজ। শিশুরা যেমন দেখে আর শুনে শেখে, AI-ও অনেক ছবি আর কথা থেকে শেখে!",
-        steps: [["👀","দেখে"],["🧠","শেখে"],["🤖","সাহায্য করে"]]
-      },
-      {
-        tag: "অধ্যায় ২",
-        title: "রোবো কীভাবে ভাবে?",
-        text: "তুমি যখন কোনো প্রশ্ন করো, রোবো আগে সেটা পড়ে, তারপর সঠিক উত্তর খুঁজে সহজ ভাষায় বুঝিয়ে বলে।",
-        steps: [["🗣️","প্রশ্ন"],["⚙️","ভাবে"],["💡","সঠিক উত্তর"]]
-      },
-      {
-        tag: "অধ্যায় ৩",
-        title: "স্মার্ট বন্ধু হও",
-        text: "AI আমাদের পড়াশোনা, ছবি আঁকা আর গল্প বানানোয় সাহায্য করে। কিন্তু আসল বুদ্ধি আর কল্পনা সবসময় মানুষেরই!",
-        steps: [["🎨","আর্ট"],["📚","পড়াশোনা"],["🌟","তুমি বস"]]
-      }
-    ],
-    quiz: [
-      { q: "AI কোথায় থাকে?", o: ["কম্পিউটার ও ফোনে", "গাছের উপরে", "জলের নিচে"], a: 0 },
-      { q: "রোবো নতুন জিনিস কীভাবে শেখে?", o: ["ঘুমিয়ে", "উদাহরণ ও ডেটা থেকে", "চুপ করে"], a: 1 },
-      { q: "আমাদের কি ভালো কাজে AI ব্যবহার করা উচিত?", o: ["হ্যাঁ, অবশ্যই!", "না"], a: 0 },
-      { q: "আসল কল্পনাশক্তি কার কাছে থাকে?", o: ["মানুষের মস্তিষ্কে", "শুধু ব্যাটারিতে"], a: 0 }
-    ]
-  }
-};
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view-section active space-y-4">
 
-let currentLang = 're';
-let stars = parseInt(localStorage.getItem('robo_stars') || '0', 10);
-let quizIdx = 0;
+      <!-- Hero Mascot Card -->
+      <div class="glass rounded-3xl p-5 text-center relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full opacity-20 accent-grad blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full opacity-15 accent-grad blur-2xl pointer-events-none"></div>
 
-function updateStars(add = 0) {
-  stars += add;
-  localStorage.setItem('robo_stars', stars);
-  document.getElementById('starCount').textContent = stars;
-}
+        <!-- Cute Animated SVG Mascot -->
+        <div class="w-32 h-32 mx-auto robo-float drop-shadow-2xl">
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <defs>
+              <linearGradient id="roboBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+            </defs>
+            <!-- Antenna -->
+        <!-- Cute Animated 3D Glossy Robot Mascot -->
+        <div class="robo-3d-stage" id="robo3DStage" onclick="triggerRoboBounce(this)" title="Tap Robo!">
+          <div class="robo-3d-wrap" id="robo3DWrap">
+            <div class="robo-3d-antenna">
+              <div class="robo-3d-orb"></div>
+              <div class="robo-3d-stem"></div>
+            </div>
+            <div class="robo-3d-ear left"></div>
+            <div class="robo-3d-ear right"></div>
+            <div class="robo-3d-head">
+              <div class="robo-3d-visor">
+                <div class="robo-3d-eyes">
+                  <span class="robo-3d-eye"></span>
+                  <span class="robo-3d-eye"></span>
+                </div>
+                <div class="robo-3d-smile"></div>
+              </div>
+            </div>
+            <div class="robo-3d-neck"></div>
+          </div>
+          <div class="robo-3d-shadow"></div>
+        </div>
 
-function setLang(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach((b, i) => {
-    const keys = ['re','en','hi','bn'];
-    b.classList.toggle('active', keys[i] === lang);
-  });
-  renderUI();
-}
+        <h2 id="homeGreeting" class="text-2xl font-extrabold mt-2 tracking-tight">Salam & Hello! Main Robo hoon</h2>
+        <p id="homeSub" class="text-xs sm:text-sm muted-text mt-1 max-w-sm mx-auto">
+          Chalo 10 aasaan parts aur 5 mazedar games ke saath AI ki duniya seekhein!
+        </p>
 
-function renderUI() {
-  const t = DATA[currentLang];
-  document.getElementById('appSubtitle').textContent = t.subtitle;
-  document.getElementById('heroGreeting').textContent = t.heroGreeting;
-  document.getElementById('heroDesc').textContent = t.heroDesc;
-  document.getElementById('btnSpeak').textContent = t.btnSpeak;
-  document.getElementById('navLearn').textContent = t.navLearn;
-  document.getElementById('navQuiz').textContent = t.navQuiz;
-  document.getElementById('navDraw').textContent = t.navDraw;
-  document.getElementById('navGame').textContent = t.navGame;
-  document.getElementById('quizBadge').textContent = t.quizBadge;
-  document.getElementById('quizNextBtn').textContent = t.next;
-  document.getElementById('drawTitle').textContent = t.drawTitle;
-  document.getElementById('drawDesc').textContent = t.drawDesc;
-  document.getElementById('btnClear').textContent = t.clear;
-  document.getElementById('memTitle').textContent = t.memTitle;
-  document.getElementById('memDesc').textContent = t.memDesc;
-  document.getElementById('btnRestart').textContent = t.restart;
+        <!-- Stats Pills -->
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <div class="glass rounded-2xl p-2.5">
+            <div class="text-lg font-extrabold accent-text" id="statStreak">🔥 1</div>
+            <div class="text-[10px] muted-text font-semibold">Day Streak</div>
+          </div>
+          <div class="glass rounded-2xl p-2.5">
+            <div class="text-lg font-extrabold text-amber-400" id="statStars">⭐ 0</div>
+            <div class="text-[10px] muted-text font-semibold">Stars</div>
+          </div>
+          <div class="glass rounded-2xl p-2.5">
+            <div class="text-lg font-extrabold text-emerald-400" id="statDone">0/10</div>
+            <div class="text-[10px] muted-text font-semibold">Parts Done</div>
+          </div>
+        </div>
 
-  const container = document.getElementById('lessonsContainer');
-  container.innerHTML = t.lessons.map((l) => `
-    <div class="card">
-      <div class="card-header"><span class="badge">${l.tag}</span></div>
-      <h3>${l.title}</h3>
-      <p>${l.text}</p>
-      <div class="diagram-box">
-        ${l.steps.map((s, idx) => `
-          <div class="diag-step"><span>${s[0]}</span>${s[1]}</div>
-          ${idx < l.steps.length - 1 ? '<div class="diag-arrow">➜</div>' : ''}
-        `).join('')}
+        <!-- Progress Bar -->
+        <div class="mt-4 text-left">
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span>Course Progress</span>
+            <span id="progressPct" class="accent-text">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-black/25 overflow-hidden border border-white/10">
+            <div id="progressBar" class="h-full accent-grad rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
+          <button onclick="resumeReading()" class="accent-grad text-white font-bold py-3 rounded-2xl text-sm shadow-lg active:scale-95 transition">
+            📖 Resume Book
+          </button>
+          <button onclick="switchTab('games')" class="glass font-bold py-3 rounded-2xl text-sm active:scale-95 transition">
+            🎮 Play Games
+          </button>
+        </div>
       </div>
-    </div>
-  `).join('');
 
-  renderQuiz();
-}
+      <!-- Quick Features Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="openCertificateModal()" class="glass rounded-3xl p-4 text-left active:scale-95 transition">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-2">🏆</div>
+          <div class="font-bold text-sm">Certificate</div>
+          <div class="text-[11px] muted-text">Apna naam daal kar AI badge paayein</div>
+        </button>
 
-function speakHero() {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const t = DATA[currentLang];
-  const utter = new SpeechSynthesisUtterance(t.heroGreeting + " " + t.heroDesc);
-  utter.lang = currentLang === 'hi' ? 'hi-IN' : (currentLang === 'bn' ? 'bn-IN' : 'en-US');
-  utter.rate = 0.95;
-  window.speechSynthesis.speak(utter);
-}
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  if (id === 'draw') resizeCanvas();
-}
-
-/* QUIZ */
-function renderQuiz() {
-  const list = DATA[currentLang].quiz;
-  if (quizIdx >= list.length) quizIdx = 0;
-  const item = list[quizIdx];
-  document.getElementById('quizCounter').textContent = `${quizIdx + 1} / ${list.length}`;
-  document.getElementById('quizQuestion').textContent = item.q;
-  document.getElementById('quizFeedback').textContent = '';
-  document.getElementById('quizNextBtn').style.display = 'none';
-  const opts = document.getElementById('quizOptions');
-  opts.innerHTML = '';
-  item.o.forEach((optText, i) => {
-    const b = document.createElement('button');
-    b.className = 'quiz-opt';
-    b.textContent = optText;
-    b.onclick = () => checkAnswer(b, i, item.a);
-    opts.appendChild(b);
-  });
-}
-
-function checkAnswer(btn, idx, ans) {
-  const t = DATA[currentLang];
-  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
-  if (idx === ans) {
-    btn.classList.add('correct');
-    document.getElementById('quizFeedback').textContent = t.correctMsg;
-    updateStars(1);
-  } else {
-    btn.classList.add('wrong');
-    document.getElementById('quizFeedback').textContent = t.wrongMsg;
-  }
-  document.getElementById('quizNextBtn').style.display = 'inline-block';
-}
-
-function nextQuiz() {
-  quizIdx++;
-  renderQuiz();
-}
-
-/* DRAWING SLATE */
-const canvas = document.getElementById('drawCanvas');
-const ctx = canvas.getContext('2d');
-let drawing = false;
-let brushColor = '#38bdf8';
-
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  if (rect.width === 0) return;
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-}
-
-function setColor(c, el) {
-  brushColor = c;
-  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function clearCanvas() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-
-function getPos(e) {
-  const r = canvas.getBoundingClientRect();
-  const pt = e.touches ? e.touches[0] : e;
-  return { x: pt.clientX - r.left, y: pt.clientY - r.top };
-}
-
-canvas.addEventListener('pointerdown', (e) => {
-  drawing = true;
-  const p = getPos(e);
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
-});
-canvas.addEventListener('pointermove', (e) => {
-  if (!drawing) return;
-  const p = getPos(e);
-  ctx.lineWidth = 6;
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = brushColor;
-  ctx.lineTo(p.x, p.y);
-  ctx.stroke();
-});
-window.addEventListener('pointerup', () => drawing = false);
-
-/* MEMORY GAME */
-const emojis = ['🤖','🚀','⭐','🎨','📚','💡'];
-let flipped = [];
-let matchedCount = 0;
-
-function initMemory() {
-  flipped = [];
-  matchedCount = 0;
-  document.getElementById('memFeedback').textContent = '';
-  const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
-  const grid = document.getElementById('memGrid');
-  grid.innerHTML = '';
-  deck.forEach((em) => {
-    const c = document.createElement('div');
-    c.className = 'mem-card';
-    c.dataset.val = em;
-    c.textContent = '❓';
-    c.onclick = () => flipCard(c);
-    grid.appendChild(c);
-  });
-}
-
-function flipCard(card) {
-  if (card.classList.contains('flipped') || card.classList.contains('matched') || flipped.length === 2) return;
-  card.classList.add('flipped');
-  card.textContent = card.dataset.val;
-  flipped.push(card);
-  if (flipped.length === 2) {
-    const [a, b] = flipped;
-    if (a.dataset.val === b.dataset.val) {
-      a.classList.add('matched');
-      b.classList.add('matched');
-      flipped = [];
-      matchedCount++;
-      if (matchedCount === emojis.length) {
-        document.getElementById('memFeedback').textContent = DATA[currentLang].winMem;
-        updateStars(3);
-      }
-    } else {
-      setTimeout(() => {
-        a.classList.remove('flipped'); b.classList.remove('flipped');
-        a.textContent = '❓'; b.textContent = '❓';
-        flipped = [];
-      }, 650);
-    }
-  }
-}
-
-updateStars(0);
-renderUI();
-initMemory();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-</script>
-</body>
-</html>
+        <button onclick="switchTab('themes')" cl
