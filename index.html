@@ -1,583 +1,614 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hello Robo — Kids AI Learning App</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b1121" />
+  <title>Hello Robo - 4-Language AI & Fun Lab</title>
   <style>
     :root {
-      --bg-grad: radial-gradient(circle at top left, #1e293b, #0f172a 55%, #020617);
-      --glass-bg: rgba(30, 41, 59, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --nav-bg: rgba(15, 23, 42, 0.82);
+      --bg: #080d1a;
+      --card: #121c33;
+      --card-light: #1a2744;
+      --accent: #00d2ff;
+      --accent2: #3a7bd5;
+      --gold: #ffd700;
+      --text: #f0f6fc;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 18px;
     }
 
-    body[data-theme="sky"] {
-      --bg-grad: radial-gradient(circle at top right, #e0f2fe, #bae6fd 50%, #f0f9ff);
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(14, 165, 233, 0.25);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #2563eb;
-      --card-shadow: 0 10px 28px rgba(2, 132, 199, 0.15);
-      --nav-bg: rgba(255, 255, 255, 0.88);
-    }
-
-    body[data-theme="emerald"] {
-      --bg-grad: radial-gradient(circle at top left, #064e3b, #022c22 60%, #011f18);
-      --glass-bg: rgba(6, 78, 59, 0.52);
-      --glass-border: rgba(52, 211, 153, 0.24);
-      --text-main: #ecfdf5;
-      --text-muted: #a7f3d0;
-      --accent: #34d399;
-      --accent-2: #2dd4bf;
-      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --nav-bg: rgba(2, 44, 34, 0.86);
-    }
-
-    body[data-theme="sunset"] {
-      --bg-grad: radial-gradient(circle at top left, #451a03, #271002 55%, #1c0a00);
-      --glass-bg: rgba(120, 53, 15, 0.38);
-      --glass-border: rgba(251, 191, 36, 0.28);
-      --text-main: #fffbeb;
-      --text-muted: #fde68a;
-      --accent: #fbbf24;
-      --accent-2: #fb923c;
-      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-      --nav-bg: rgba(39, 16, 2, 0.88);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #132247 0%, var(--bg) 55%);
+      color: var(--text);
       min-height: 100vh;
-      background: var(--bg-grad);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      padding-bottom: 92px;
+      padding-bottom: 86px;
       overflow-x: hidden;
-      transition: background 0.35s ease, color 0.35s ease;
     }
 
-    body.kid-mode {
-      font-family: 'Fredoka', 'Inter', sans-serif;
-      font-size: 1.07rem;
-    }
-
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--card-shadow);
-    }
-
-    .bottom-nav {
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--glass-border);
-    }
-
-    .accent-grad {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    }
-
-    .accent-text {
-      color: var(--accent);
-    }
-
-    .muted-text {
-      color: var(--text-muted);
-    }
-
-    /* Mascot Floating & Eye Blink */
-    @keyframes floatRobo {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
-    .robo-float {
-      animation: floatRobo 3.2s ease-in-out infinite;
-    }
-    @keyframes eyeGlow {
-      0%, 100% { opacity: 1; transform: scaleY(1); }
-      48% { opacity: 1; transform: scaleY(1); }
-      50% { opacity: 0.25; transform: scaleY(0.15); }
-      52% { opacity: 1; transform: scaleY(1); }
-    }
-    .robo-eye {
-      transform-origin: center;
-      animation: eyeGlow 4.5s infinite;
-    }
-
-    /* ==================== 3D GLOSSY ANIMATED ROBOT LOGO ==================== */
-    .robo-3d-stage {
-      perspective: 900px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      padding: 8px 0 6px;
-    }
-
-    .robo-3d-wrap {
-      position: relative;
-      width: 128px;
-      height: 138px;
-      transform-style: preserve-3d;
-      animation: robo3DFloat 3.6s ease-in-out infinite;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .robo-3d-stage:hover .robo-3d-wrap,
-    .robo-3d-stage.is-tapped .robo-3d-wrap {
-      animation-play-state: paused;
-      transform: translateY(-10px) rotateX(8deg) rotateY(-12deg) scale(1.06);
-    }
-
-    .robo-3d-wrap.is-bouncing {
-      animation: roboBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes robo3DFloat {
-      0%, 100% { transform: translateY(0px) rotateY(-6deg) rotateX(2deg); }
-      50% { transform: translateY(-11px) rotateY(6deg) rotateX(-2deg); }
-    }
-
-    @keyframes roboBounce {
-      0% { transform: scale(1) translateY(0); }
-      30% { transform: scale(0.92, 1.08) translateY(-16px) rotateZ(-4deg); }
-      60% { transform: scale(1.06, 0.94) translateY(2px) rotateZ(3deg); }
-      100% { transform: scale(1) translateY(0); }
-    }
-
-    /* Antenna & Glowing 3D Orb */
-    .robo-3d-antenna {
-      position: absolute;
+    /* Header */
+    header {
+      position: sticky;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 2;
-    }
-    .robo-3d-orb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fde047 35%, #f59e0b 75%, #b45309 100%);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 0 28px rgba(56, 189, 248, 0.45);
-      animation: orbPulse 2.2s ease-in-out infinite;
-    }
-    @keyframes orbPulse {
-      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.8), 0 0 22px rgba(56, 189, 248, 0.35); transform: scale(1); }
-      50% { box-shadow: 0 0 20px rgba(251, 191, 36, 1), 0 0 36px rgba(56, 189, 248, 0.65); transform: scale(1.1); }
-    }
-    .robo-3d-stem {
-      width: 7px;
-      height: 16px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #475569 0%, #e2e8f0 40%, #64748b 100%);
-      margin-top: -2px;
+      z-index: 50;
+      background: rgba(8, 13, 26, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
-    /* Metallic 3D Side Ears */
-    .robo-3d-ear {
-      position: absolute;
-      top: 52px;
-      width: 18px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #e2e8f0 0%, #64748b 35%, #334155 75%, #0f172a 100%);
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.65), 0 6px 12px rgba(0,0,0,0.45);
-      z-index: 1;
-    }
-    .robo-3d-ear::after {
-      content: '';
-      position: absolute;
-      top: 10px;
-      width: 5px;
-      height: 20px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #38bdf8, #818cf8);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
-    }
-    .robo-3d-ear.left { left: 2px; transform: rotateZ(-3deg); }
-    .robo-3d-ear.left::after { left: 3px; }
-    .robo-3d-ear.right { right: 2px; transform: rotateZ(3deg); }
-    .robo-3d-ear.right::after { right: 3px; }
-
-    /* Glossy Ceramic/Metallic 3D Head */
-    .robo-3d-head {
-      position: absolute;
-      top: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 102px;
-      height: 82px;
-      border-radius: 34px 34px 28px 28px;
-      background:
-        radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 22%, transparent 45%),
-        radial-gradient(circle at 75% 85%, rgba(99, 102, 241, 0.65) 0%, transparent 55%),
-        linear-gradient(145deg, #f8fafc 0%, #cbd5e1 38%, #64748b 78%, #334155 100%);
-      box-shadow:
-        inset 0 6px 12px rgba(255, 255, 255, 0.9),
-        inset 0 -10px 18px rgba(15, 23, 42, 0.45),
-        0 14px 28px rgba(2, 6, 23, 0.55);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    .header-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      z-index: 3;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .robo-3d-head::before {
-      content: '';
-      position: absolute;
-      top: 6px;
-      left: 16px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-3d {
       width: 44px;
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.05));
-      filter: blur(0.6px);
-      transform: rotate(-4deg);
-    }
-
-    /* Deep Glossy 3D Visor */
-    .robo-3d-visor {
-      position: relative;
-      width: 78px;
-      height: 46px;
-      border-radius: 18px;
-      background:
-        linear-gradient(160deg, #0f172a 0%, #020617 65%, #1e1b4b 100%);
-      box-shadow:
-        inset 0 4px 10px rgba(0, 0, 0, 0.95),
-        inset 0 -2px 6px rgba(56, 189, 248, 0.35),
-        0 2px 5px rgba(255, 255, 255, 0.35);
-      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1d4ed8, #06b6d4);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      overflow: hidden;
-    }
-    .robo-3d-visor::after {
-      content: '';
-      position: absolute;
-      top: -12px;
-      left: -10px;
-      width: 60px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
-      transform: rotate(-18deg);
-      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(0, 210, 255, 0.35), inset 0 2px 4px rgba(255,255,255,0.4);
+      flex-shrink: 0;
     }
 
-    /* Glowing Cyan 3D Eyes */
-    .robo-3d-eyes {
+    .brand h1 {
+      font-size: 1.25rem;
+      background: linear-gradient(90deg, #38bdf8, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .star-badge {
+      background: rgba(255, 215, 0, 0.14);
+      border: 1.5px solid rgba(255, 215, 0, 0.6);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
+      gap: 5px;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.18);
+    }
+
+    /* Language Selector */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .lang-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      padding: 7px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #03101d;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    }
+
+    /* Main Content */
+    main {
+      padding: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(160deg, var(--card), #0f172a);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+    }
+
+    .hero-card {
+      display: flex;
       gap: 14px;
-      margin-top: 2px;
-    }
-    .robo-3d-eye {
-      width: 15px;
-      height: 17px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 38% 32%, #e0f2fe 0%, #38bdf8 48%, #0284c7 100%);
-      box-shadow: 0 0 12px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.7);
-      position: relative;
-      animation: eyeGlow 4.2s infinite;
-    }
-    .robo-3d-eye::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #ffffff;
+      align-items: center;
+      background: linear-gradient(135deg, #162b56 0%, #0f1d3a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
     }
 
-    /* Cute Glowing Smile */
-    .robo-3d-smile {
-      width: 22px;
-      height: 7px;
-      border-bottom: 3px solid #34d399;
-      border-radius: 0 0 999px 999px;
-      filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.85));
-    }
-
-    /* Mini 3D Neck / Collar Glow */
-    .robo-3d-neck {
-      position: absolute;
-      top: 108px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 16px;
-      border-radius: 0 0 18px 18px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      box-shadow: inset 0 2px 5px rgba(255,255,255,0.55), 0 6px 14px rgba(56, 189, 248, 0.45);
-      z-index: 2;
-    }
-
-    /* Ambient Floor Shadow Scaling with Float */
-    .robo-3d-shadow {
-      width: 82px;
-      height: 14px;
-      margin-top: -4px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.65) 0%, rgba(56, 189, 248, 0.25) 45%, transparent 75%);
-      animation: shadowScale 3.6s ease-in-out infinite;
-    }
-    @keyframes shadowScale {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(0.76); opacity: 0.45; }
-    }
-
-    /* Compact 3D Mini Logo in Top App Bar */
-    .robo-mini-3d {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: radial-gradient(circle at 28% 22%, #ffffff 0%, #cbd5e1 45%, #475569 100%);
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.85), 0 4px 10px rgba(0,0,0,0.4);
+    .robo-avatar-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1e3a8a, #0f172a);
+      border: 2px solid rgba(56, 189, 248, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
-    .robo-mini-3d-visor {
+
+    .hero-text h2 { font-size: 1.15rem; margin-bottom: 6px; line-height: 1.25; }
+    .hero-text p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
+
+    .speak-btn {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .chip {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      background: rgba(0,0,0,0.25);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      text-align: center;
+    }
+
+    .flow-box {
+      background: var(--card-light);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .flow-box span { display: block; font-size: 1.5rem; margin-bottom: 4px; }
+
+    /* Parts Grid (10 Parts) */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .part-card {
+      background: var(--card-light);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+
+    .part-card:active { transform: scale(0.97); }
+    .part-card:hover { border-color: var(--accent); }
+    .part-icon { font-size: 1.9rem; margin-bottom: 6px; }
+    .part-title { font-size: 0.9rem; font-weight: 800; color: #e0f2fe; margin-bottom: 4px; }
+    .part-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--card-light);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #a7f3d0; }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
+
+    /* Slate / Drawing Board */
+    #slateCanvas {
+      width: 100%;
+      height: 290px;
+      background: #0f172a;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      touch-action: none;
+      display: block;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
       width: 28px;
-      height: 18px;
-      border-radius: 7px;
-      background: #020617;
-      border: 1px solid rgba(56,189,248,0.5);
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--text);
+    }
+
+    /* Games Hub */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .game-tab-btn {
+      background: var(--card-light);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .game-tab-btn.active {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      border-color: transparent;
+    }
+
+    .game-box { display: none; }
+    .game-box.active { display: block; }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mem-card {
+      aspect-ratio: 1;
+      background: var(--card-light);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      font-size: 1.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      box-shadow: inset 0 2px 4px #000;
-    }
-    .robo-mini-3d-eye {
-      width: 5px;
-      height: 6px;
-      border-radius: 999px;
-      background: #38bdf8;
-      box-shadow: 0 0 6px #38bdf8;
-      animation: eyeGlow 4.2s infinite;
+      cursor: pointer;
     }
 
-    /* Memory Card Flip */
-    .mem-card {
-      aspect-ratio: 1 / 1;
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-    .mem-card.flipped {
-      transform: scale(1.04);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-    .mem-card.matched {
-      opacity: 0.72;
-      transform: scale(0.96);
-      border-color: #22c55e;
+    .pattern-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 2rem;
+      margin: 14px 0;
     }
 
-    /* Smooth View Fade */
-    .view-section {
-      display: none;
-      animation: fadeUp 0.28s ease;
-    }
-    .view-section.active {
-      display: block;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 240px;
+      margin: 12px auto;
     }
 
-    /* Scrollbar hide */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Certificate Print Styling */
-    @media print {
-      body * { visibility: hidden; }
-      #cert-printable, #cert-printable * { visibility: visible; }
-      #cert-printable {
-        position: fixed;
-        inset: 0;
-        background: #fff !important;
-        color: #0f172a !important;
-        box-shadow: none !important;
-        border: 8px solid #f59e0b !important;
-        z-index: 9999;
-      }
+    .cmd-cell {
+      aspect-ratio: 1;
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
     }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 13, 26, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 60;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: #38bdf8; }
+    .nav-icon { font-size: 1.35rem; }
   </style>
 </head>
-<body data-theme="night" class="kid-mode">
+<body>
 
-  <!-- TOP APP BAR -->
-  <header class="sticky top-0 z-40 glass border-x-0 border-t-0 px-3 py-2.5 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="robo-mini-3d" onclick="triggerRoboBounce(null)" title="Hello Robo">
-        <div class="robo-mini-3d-visor">
-          <span class="robo-mini-3d-eye"></span>
-          <span class="robo-mini-3d-eye"></span>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo-3d">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect x="14" y="18" width="36" height="28" rx="10" fill="#e0f2fe"/>
+            <rect x="20" y="24" width="24" height="14" rx="5" fill="#0f172a"/>
+            <circle cx="27" cy="31" r="3" fill="#38bdf8"/>
+            <circle cx="37" cy="31" r="3" fill="#38bdf8"/>
+            <path d="M26 35 Q32 39 38 35" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="32" y1="10" x2="32" y2="18" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="8" r="4" fill="#facc15"/>
+            <rect x="22" y="48" width="20" height="8" rx="4" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Hello Robo</h1>
+          <p id="subtitleText">4-Language AI & Fun Lab</p>
         </div>
       </div>
-      <div class="truncate">
-        <h1 class="font-extrabold text-sm sm:text-base leading-tight tracking-tight">Hello Robo</h1>
-        <p class="text-[10px] muted-text leading-none">AI Learning App</p>
-      </div>
+      <div class="star-badge">⭐ <span id="starCount">3</span></div>
     </div>
 
-    <div class="flex items-center gap-1.5 shrink-0">
-      <!-- Language Switcher -->
-      <select id="langSelect" aria-label="Language Switcher"
-        class="glass text-[11px] font-semibold rounded-xl px-2 py-1.5 outline-none cursor-pointer">
-        <option value="roman" class="text-slate-900">Roman EN</option>
-        <option value="en" class="text-slate-900">English</option>
-        <option value="hi" class="text-slate-900">हिंदी</option>
-        <option value="bn" class="text-slate-900">বাংলা</option>
-      </select>
-
-      <!-- Kid / Parent Mode -->
-      <button id="modeToggle" onclick="toggleKidMode()" title="Kid / Parent Mode"
-        class="glass rounded-xl px-2 py-1.5 text-[11px] font-bold active:scale-95 transition">
-        🧒 Kid
-      </button>
-
-      <!-- Sound Toggle -->
-      <button id="soundToggle" onclick="toggleSound()" title="Mute / Unmute Sound"
-        class="glass rounded-xl w-8 h-8 flex items-center justify-center text-sm active:scale-95 transition">
-        🔊
-      </button>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('roman')">Roman Eng</button>
+      <button class="lang-btn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
+      <button class="lang-btn" onclick="setLang('bn')">বাংলা</button>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="max-w-xl mx-auto px-3.5 pt-4 space-y-4">
-
-    <!-- ==================== VIEW 1: HOME ==================== -->
-    <section id="view-home" class="view-section active space-y-4">
-
-      <!-- Hero Mascot Card -->
-      <div class="glass rounded-3xl p-5 text-center relative overflow-hidden">
-        <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full opacity-20 accent-grad blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full opacity-15 accent-grad blur-2xl pointer-events-none"></div>
-
-        <!-- Cute Animated SVG Mascot -->
-        <div class="w-32 h-32 mx-auto robo-float drop-shadow-2xl">
-          <svg viewBox="0 0 180 180" class="w-full h-full">
-            <defs>
-              <linearGradient id="roboBody" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#6366f1"/>
-              </linearGradient>
-              <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0f172a"/>
-                <stop offset="100%" stop-color="#1e293b"/>
-              </linearGradient>
-            </defs>
-            <!-- Antenna -->
-        <!-- Cute Animated 3D Glossy Robot Mascot -->
-        <div class="robo-3d-stage" id="robo3DStage" onclick="triggerRoboBounce(this)" title="Tap Robo!">
-          <div class="robo-3d-wrap" id="robo3DWrap">
-            <div class="robo-3d-antenna">
-              <div class="robo-3d-orb"></div>
-              <div class="robo-3d-stem"></div>
-            </div>
-            <div class="robo-3d-ear left"></div>
-            <div class="robo-3d-ear right"></div>
-            <div class="robo-3d-head">
-              <div class="robo-3d-visor">
-                <div class="robo-3d-eyes">
-                  <span class="robo-3d-eye"></span>
-                  <span class="robo-3d-eye"></span>
-                </div>
-                <div class="robo-3d-smile"></div>
-              </div>
-            </div>
-            <div class="robo-3d-neck"></div>
-          </div>
-          <div class="robo-3d-shadow"></div>
+  <main>
+    <!-- TAB 1: SEEKHO -->
+    <section id="tab-seekho" class="tab-section active">
+      <div class="card hero-card">
+        <div class="robo-avatar-box">
+          <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+            <rect x="12" y="16" width="40" height="30" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="3"/>
+            <rect x="19" y="23" width="26" height="15" rx="6" fill="#0b1121"/>
+            <circle cx="27" cy="30" r="3.2" fill="#00e5ff"/>
+            <circle cx="37" cy="30" r="3.2" fill="#00e5ff"/>
+            <path d="M27 35 Q32 39 37 35" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="32" y1="8" x2="32" y2="16" stroke="#ffd700" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="7" r="4.5" fill="#ffd700"/>
+            <rect x="21" y="48" width="22" height="9" rx="4.5" fill="#0284c7"/>
+            <circle cx="32" cy="52.5" r="2.5" fill="#fde047"/>
+          </svg>
         </div>
-
-        <h2 id="homeGreeting" class="text-2xl font-extrabold mt-2 tracking-tight">Salam & Hello! Main Robo hoon</h2>
-        <p id="homeSub" class="text-xs sm:text-sm muted-text mt-1 max-w-sm mx-auto">
-          Chalo 10 aasaan parts aur 5 mazedar games ke saath AI ki duniya seekhein!
-        </p>
-
-        <!-- Stats Pills -->
-        <div class="grid grid-cols-3 gap-2 mt-4">
-          <div class="glass rounded-2xl p-2.5">
-            <div class="text-lg font-extrabold accent-text" id="statStreak">🔥 1</div>
-            <div class="text-[10px] muted-text font-semibold">Day Streak</div>
-          </div>
-          <div class="glass rounded-2xl p-2.5">
-            <div class="text-lg font-extrabold text-amber-400" id="statStars">⭐ 0</div>
-            <div class="text-[10px] muted-text font-semibold">Stars</div>
-          </div>
-          <div class="glass rounded-2xl p-2.5">
-            <div class="text-lg font-extrabold text-emerald-400" id="statDone">0/10</div>
-            <div class="text-[10px] muted-text font-semibold">Parts Done</div>
-          </div>
-        </div>
-
-        <!-- Progress Bar -->
-        <div class="mt-4 text-left">
-          <div class="flex justify-between text-[11px] font-bold mb-1">
-            <span>Course Progress</span>
-            <span id="progressPct" class="accent-text">0%</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-black/25 overflow-hidden border border-white/10">
-            <div id="progressBar" class="h-full accent-grad rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- CTA Buttons -->
-        <div class="grid grid-cols-2 gap-2.5 mt-4">
-          <button onclick="resumeReading()" class="accent-grad text-white font-bold py-3 rounded-2xl text-sm shadow-lg active:scale-95 transition">
-            📖 Resume Book
-          </button>
-          <button onclick="switchTab('games')" class="glass font-bold py-3 rounded-2xl text-sm active:scale-95 transition">
-            🎮 Play Games
-          </button>
+        <div class="hero-text">
+          <h2 id="heroTitle">Hi Dost! Main hoon Hello Robo! 🤖</h2>
+          <p id="heroDesc">Chalo rang-birange diagrams aur mazedaar games ke sath AI aur smart cheezein seekhein!</p>
+          <button class="speak-btn" onclick="speakCurrentHero()">🔊 <span id="listenLabel">Suno</span></button>
         </div>
       </div>
 
-      <!-- Quick Features Grid -->
-      <div class="grid grid-cols-2 gap-3">
-        <button onclick="openCertificateModal()" class="glass rounded-3xl p-4 text-left active:scale-95 transition">
-          <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-2">🏆</div>
-          <div class="font-bold text-sm">Certificate</div>
-          <div class="text-[11px] muted-text">Apna naam daal kar AI badge paayein</div>
-        </button>
+      <div class="card">
+        <span class="chip" id="ch1Chip">Chapter 1</span>
+        <h3 id="ch1Title" style="margin-bottom:8px;">AI Kya Hota Hai?</h3>
+        <p id="ch1Desc" style="color:#cbd5e1; font-size:0.9rem; line-height:1.5;">
+          AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se seekhta hai!
+        </p>
+        <div class="flow-diagram">
+          <div class="flow-box"><span>👀</span><div id="flow1">Dekhta hai</div></div>
+          <div class="flow-box"><span>🧠</span><div id="flow2">Seekhta hai</div></div>
+          <div class="flow-box"><span>🤖</span><div id="flow3">Jawab deta hai</div></div>
+        </div>
+      </div>
 
-        <button onclick="switchTab('themes')" cl
+      <div class="card">
+        <span class="chip" id="ch2Chip">Chapter 2 • 10 Robot Parts</span>
+        <h3 id="ch2Title" style="margin-bottom:6px;">Robot ke 10 Mukhya Parts</h3>
+        <p id="ch2Sub" style="color:var(--muted); font-size:0.8rem; margin-bottom:10px;">Kisi bhi part par tap karo aur Hello Robo se suno!</p>
+        <div class="parts-grid" id="partsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="tab-quiz" class="tab-section">
+      <div class="card">
+        <span class="chip">Quiz Time 🎯</span>
+        <h3 id="quizQuestion" style="margin-bottom:12px;">Loading...</h3>
+        <div id="quizOptions"></div>
+        <p id="quizFeedback" style="margin-top:12px; font-weight:700; font-size:0.9rem;"></p>
+        <button class="btn" id="nextQuizBtn" style="margin-top:12px; display:none;" onclick="nextQuiz()">Next Question ➡️</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: SLATE -->
+    <section id="tab-slate" class="tab-section">
+      <div class="card">
+        <span class="chip">Magic Slate 🎨</span>
+        <h3 id="slateTitle" style="margin-bottom:6px;">Apna Robot Banao!</h3>
+        <p id="slateDesc" style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Ungli se screen par draw karo ya rang chuno.</p>
+        <canvas id="slateCanvas"></canvas>
+        <div class="color-row">
+          <div class="color-dot" style="background:#38bdf8" onclick="setBrush('#38bdf8')"></div>
+          <div class="color-dot" style="background:#4ade80" onclick="setBrush('#4ade80')"></div>
+          <div class="color-dot" style="background:#facc15" onclick="setBrush('#facc15')"></div>
+          <div class="color-dot" style="background:#f472b6" onclick="setBrush('#f472b6')"></div>
+          <div class="color-dot" style="background:#ffffff" onclick="setBrush('#ffffff')"></div>
+          <button class="btn btn-outline" style="margin-left:auto;" onclick="clearSlate()">🧹 Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GAMES (4 AI Games) -->
+    <section id="tab-game" class="tab-section">
+      <div class="game-tabs">
+        <button class="game-tab-btn active" onclick="openGame(1, this)">1. Sort AI vs Toy</button>
+        <button class="game-tab-btn" onclick="openGame(2, this)">2. Memory Match</button>
+        <button class="game-tab-btn" onclick="openGame(3, this)">3. Pattern Finder</button>
+        <button class="game-tab-btn" onclick="openGame(4, this)">4. Robo Move</button>
+      </div>
+
+      <!-- Game 1: Sort AI vs Toy -->
+      <div id="game-1" class="card game-box active" style="text-align:center;">
+        <h3 style="margin-bottom:6px;">Kya yeh Smart AI hai?</h3>
+        <div id="sortEmoji" style="font-size:3.5rem; margin:12px 0;">🗣️</div>
+        <div id="sortName" style="font-size:1.1rem; font-weight:800; margin-bottom:14px;">Voice Assistant</div>
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button class="btn" onclick="checkSort(true)">✅ Smart AI</button>
+          <button class="btn btn-outline" onclick="checkSort(false)">🧸 Normal Toy</button>
+        </div>
+        <p id="sortMsg" style="margin-top:12px; font-weight:700;"></p>
+      </div>
+
+      <!-- Game 2: Memory Match -->
+      <div id="game-2" class="card game-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Robo Memory Match</h3>
+          <button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" onclick="initMemory()">🔄 Reset</button>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+
+      <!-- Game 3: Pattern Finder -->
+      <div id="game-3" class="card game-box" style="text-align:center;">
+        <h3>Agla Kya Aayega? (Pattern AI)</h3>
+        <div class="pattern-row" id="patternRow"></div>
+        <div id="patternChoices" style="display:flex; gap:12px; justify-content:center; margin-top:12px;"></div>
+        <p id="patternMsg" style="margin-top:12px; font-weight:700;"></p>
+      </div>
+
+      <!-- Game 4: Robo Move -->
+      <div id="game-4" class="card game-box" style="text-align:center;">
+        <h3>Robo ko ⭐ tak pahunchao!</h3>
+        <div class="cmd-grid" id="cmdGrid"></div>
+        <div style="display:grid; grid-template-columns:repeat(3,60px); gap:6px; justify-content:center; margin-top:10px;">
+          <div></div>
+          <button class="btn" onclick="moveRobo(0,-1)">⬆️</button>
+          <div></div>
+          <button class="btn" onclick="moveRobo(-1,0)">⬅️</button>
+          <button class="btn" onclick="moveRobo(0,1)">⬇️</button>
+          <button class="btn" onclick="moveRobo(1,0)">➡️</button>
+        </div>
+        <p id="cmdMsg" style="margin-top:10px; font-weight:700;"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('seekho', this)">
+      <span class="nav-icon">📘</span>
+      <span id="navSeekho">Seekho</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('quiz', this)">
+      <span class="nav-icon">🎯</span>
+      <span id="navQuiz">Quiz</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('slate', this)">
+      <span class="nav-icon">🎨</span>
+      <span id="navSlate">Slate</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('game', this)">
+      <span class="nav-icon">🧩</span>
+      <span id="navGame">Game</span>
+    </button>
+  </nav>
+
+  <script>
+    let currentLang = 'roman';
+    let stars = Number(localStorage.getItem('hello_robo_stars') || 3);
+    document.getElementById('starCount').textContent = stars;
+
+    function addStar(n = 1) {
+      stars += n;
+      localStorage.setItem('hello_robo_stars', stars);
+      document.getElementById('starCount').textContent = stars;
+    }
+
+    const i18n = {
+      roman: {
+        subtitle: "4-Language AI & Fun Lab",
+        heroTitle: "Hi Dost! Main hoon Hello Robo! 🤖",
+        heroDesc: "Chalo rang-birange diagrams aur mazedaar games ke sath AI aur smart cheezein seekhein!",
+        listen: "Suno",
+        ch1Chip: "Chapter 1",
+        ch1Title: "AI Kya Hota Hai?",
+        ch1Desc: "AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se 
