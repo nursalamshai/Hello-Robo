@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1121" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <title>Hello Robo - 4-Language AI & Fun Lab</title>
   <style>
     :root {
@@ -31,7 +33,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -49,11 +50,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo-3d {
       width: 44px;
@@ -76,10 +73,7 @@
       line-height: 1.1;
     }
 
-    .brand p {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
+    .brand p { font-size: 0.75rem; color: var(--muted); }
 
     .star-badge {
       background: rgba(255, 215, 0, 0.14);
@@ -95,7 +89,6 @@
       box-shadow: 0 0 12px rgba(255, 215, 0, 0.18);
     }
 
-    /* Language Selector */
     .lang-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -122,12 +115,7 @@
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
     }
 
-    /* Main Content */
-    main {
-      padding: 16px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    main { padding: 16px; max-width: 680px; margin: 0 auto; }
 
     .tab-section { display: none; animation: fadeIn 0.25s ease; }
     .tab-section.active { display: block; }
@@ -137,7 +125,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards */
     .card {
       background: linear-gradient(160deg, var(--card), #0f172a);
       border: 1px solid rgba(255,255,255,0.08);
@@ -220,7 +207,6 @@
 
     .flow-box span { display: block; font-size: 1.5rem; margin-bottom: 4px; }
 
-    /* Parts Grid (10 Parts) */
     .parts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -243,7 +229,6 @@
     .part-title { font-size: 0.9rem; font-weight: 800; color: #e0f2fe; margin-bottom: 4px; }
     .part-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
 
-    /* Quiz */
     .quiz-option {
       width: 100%;
       text-align: left;
@@ -262,7 +247,6 @@
     .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #a7f3d0; }
     .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
 
-    /* Slate / Drawing Board */
     #slateCanvas {
       width: 100%;
       height: 290px;
@@ -273,21 +257,8 @@
       display: block;
     }
 
-    .color-row {
-      display: flex;
-      gap: 8px;
-      margin: 10px 0;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .color-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      cursor: pointer;
-    }
+    .color-row { display: flex; gap: 8px; margin: 10px 0; align-items: center; flex-wrap: wrap; }
+    .color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
 
     .btn {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
@@ -300,20 +271,9 @@
       cursor: pointer;
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.25);
-      color: var(--text);
-    }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: var(--text); }
 
-    /* Games Hub */
-    .game-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .game-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .game-tab-btn {
       background: var(--card-light);
       border: 1px solid rgba(255,255,255,0.1);
@@ -324,22 +284,12 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
-
-    .game-tab-btn.active {
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      border-color: transparent;
-    }
+    .game-tab-btn.active { background: linear-gradient(135deg, #06b6d4, #3b82f6); border-color: transparent; }
 
     .game-box { display: none; }
     .game-box.active { display: block; }
 
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .mem-card {
       aspect-ratio: 1;
       background: var(--card-light);
@@ -352,22 +302,9 @@
       cursor: pointer;
     }
 
-    .pattern-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      font-size: 2rem;
-      margin: 14px 0;
-    }
+    .pattern-row { display: flex; justify-content: center; gap: 10px; font-size: 2rem; margin: 14px 0; }
 
-    .cmd-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 240px;
-      margin: 12px auto;
-    }
-
+    .cmd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; margin: 12px auto; }
     .cmd-cell {
       aspect-ratio: 1;
       background: #0f172a;
@@ -379,7 +316,6 @@
       font-size: 1.6rem;
     }
 
-    /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -437,10 +373,10 @@
     </div>
 
     <div class="lang-bar">
-      <button class="lang-btn active" onclick="setLang('roman')">Roman Eng</button>
-      <button class="lang-btn" onclick="setLang('en')">English</button>
-      <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
-      <button class="lang-btn" onclick="setLang('bn')">বাংলা</button>
+      <button class="lang-btn active" onclick="setLang('roman', this)">Roman Eng</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+      <button class="lang-btn" onclick="setLang('bn', this)">বাংলা</button>
     </div>
   </header>
 
@@ -518,7 +454,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: GAMES (4 AI Games) -->
+    <!-- TAB 4: GAMES -->
     <section id="tab-game" class="tab-section">
       <div class="game-tabs">
         <button class="game-tab-btn active" onclick="openGame(1, this)">1. Sort AI vs Toy</button>
@@ -527,7 +463,6 @@
         <button class="game-tab-btn" onclick="openGame(4, this)">4. Robo Move</button>
       </div>
 
-      <!-- Game 1: Sort AI vs Toy -->
       <div id="game-1" class="card game-box active" style="text-align:center;">
         <h3 style="margin-bottom:6px;">Kya yeh Smart AI hai?</h3>
         <div id="sortEmoji" style="font-size:3.5rem; margin:12px 0;">🗣️</div>
@@ -539,7 +474,6 @@
         <p id="sortMsg" style="margin-top:12px; font-weight:700;"></p>
       </div>
 
-      <!-- Game 2: Memory Match -->
       <div id="game-2" class="card game-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h3>Robo Memory Match</h3>
@@ -548,7 +482,6 @@
         <div class="memory-grid" id="memoryGrid"></div>
       </div>
 
-      <!-- Game 3: Pattern Finder -->
       <div id="game-3" class="card game-box" style="text-align:center;">
         <h3>Agla Kya Aayega? (Pattern AI)</h3>
         <div class="pattern-row" id="patternRow"></div>
@@ -556,7 +489,6 @@
         <p id="patternMsg" style="margin-top:12px; font-weight:700;"></p>
       </div>
 
-      <!-- Game 4: Robo Move -->
       <div id="game-4" class="card game-box" style="text-align:center;">
         <h3>Robo ko ⭐ tak pahunchao!</h3>
         <div class="cmd-grid" id="cmdGrid"></div>
@@ -611,4 +543,313 @@
         listen: "Suno",
         ch1Chip: "Chapter 1",
         ch1Title: "AI Kya Hota Hai?",
-        ch1Desc: "AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se 
+        ch1Desc: "AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se seekhta hai!",
+        flow: ["Dekhta hai", "Seekhta hai", "Jawab deta hai"],
+        ch2Chip: "Chapter 2 • 10 Robot Parts",
+        ch2Title: "Robot ke 10 Mukhya Parts",
+        ch2Sub: "Kisi bhi part par tap karo aur Hello Robo se suno!",
+        slateTitle: "Apna Robot Banao!",
+        slateDesc: "Ungli se screen par draw karo ya rang chuno.",
+        nav: ["Seekho", "Quiz", "Slate", "Game"],
+        speechCode: "hi-IN"
+      },
+      en: {
+        subtitle: "4-Language AI & Fun Lab",
+        heroTitle: "Hi Friend! I am Hello Robo! 🤖",
+        heroDesc: "Let's learn AI and smart robots with colorful diagrams and fun games!",
+        listen: "Listen",
+        ch1Chip: "Chapter 1",
+        ch1Title: "What is AI?",
+        ch1Desc: "AI is a smart computer brain. Just like kids learn by seeing and listening, AI learns from lots of pictures and words!",
+        flow: ["Sees Data", "Learns", "Answers"],
+        ch2Chip: "Chapter 2 • 10 Robot Parts",
+        ch2Title: "10 Main Parts of a Robot",
+        ch2Sub: "Tap any part to hear Hello Robo explain it!",
+        slateTitle: "Draw Your Robot!",
+        slateDesc: "Draw with your finger and pick cool colors.",
+        nav: ["Learn", "Quiz", "Slate", "Games"],
+        speechCode: "en-US"
+      },
+      hi: {
+        subtitle: "4-भाषा AI और मज़ेदार लैब",
+        heroTitle: "नमस्ते दोस्त! मैं हूँ Hello Robo! 🤖",
+        heroDesc: "चलो रंग-बिरंगे डायग्राम और मज़ेदार गेम्स के साथ AI और स्मार्ट रोबोट सीखें!",
+        listen: "सुनो",
+        ch1Chip: "अध्याय 1",
+        ch1Title: "AI क्या होता है?",
+        ch1Desc: "AI एक स्मार्ट कंप्यूटर दिमाग है। जैसे बच्चे देखकर और सुनकर सीखते हैं, वैसे ही AI बहुत सारी फोटो और बातों से सीखता है!",
+        flow: ["देखता है", "सीखता है", "जवाब देता है"],
+        ch2Chip: "अध्याय 2 • 10 रोबोट पार्ट्स",
+        ch2Title: "रोबोट के 10 मुख्य हिस्से",
+        ch2Sub: "किसी भी हिस्से पर टैप करें और सुनें!",
+        slateTitle: "अपना रोबोट बनाओ!",
+        slateDesc: "उंगली से स्क्रीन पर चित्र बनाओ और रंग चुनो।",
+        nav: ["सीखो", "क्विज़", "स्लेट", "गेम"],
+        speechCode: "hi-IN"
+      },
+      bn: {
+        subtitle: "৪-ভাষার AI ও মজার ল্যাব",
+        heroTitle: "হাই বন্ধু! আমি Hello Robo! 🤖",
+        heroDesc: "চলো রঙিন ডায়াগ্রাম আর মজার গেমের সাথে AI এবং স্মার্ট রোবট শিখি!",
+        listen: "শোনো",
+        ch1Chip: "অধ্যায় ১",
+        ch1Title: "AI কী?",
+        ch1Desc: "AI হলো একটি স্মার্ট কম্পিউটার মস্তিষ্ক। বাচ্চারা যেমন দেখে ও শুনে শেখে, AI-ও তেমন অনেক ছবি ও কথা থেকে শেখে!",
+        flow: ["দেখে", "শেখে", "উত্তর দেয়"],
+        ch2Chip: "অধ্যায় ২ • ১০টি রোবট পার্টস",
+        ch2Title: "রোবটের ১০টি প্রধান অংশ",
+        ch2Sub: "যেকোনো অংশে ট্যাপ করে শোনো!",
+        slateTitle: "তোমার রোবট আঁকো!",
+        slateDesc: "আঙুল দিয়ে আঁকো এবং পছন্দের রঙ নাও।",
+        nav: ["শেখো", "কুইজ", "স্লেট", "গেম"],
+        speechCode: "bn-IN"
+      }
+    };
+
+    const robotParts = [
+      { icon: "🧠", roman: ["CPU (Brain)", "Robot ka dimag jo sochta hai."], en: ["CPU (Brain)", "The robot's thinking brain."], hi: ["CPU (दिमाग)", "रोबोट का दिमाग जो सोचता है।"], bn: ["CPU (মস্তিষ্ক)", "রোবটের ভাবার মস্তিষ্ক।"] },
+      { icon: "👀", roman: ["Camera (Eyes)", "Cheezon ko dekhne aur pehchanne ke liye."], en: ["Camera (Eyes)", "Helps the robot see objects."], hi: ["कैमरा (आँखें)", "चीज़ों को देखने और पहचानने के लिए।"], bn: ["ক্যামেরা (চোখ)", "জিনিস দেখতে ও চিনতে সাহায্য করে।"] },
+      { icon: "🎙️", roman: ["Mic (Ears)", "Hamari aawaz sunne ke liye."], en: ["Mic (Ears)", "Listens to your voice."], hi: ["माइक (कान)", "हमारी आवाज़ सुनने के लिए।"], bn: ["মাইক (কান)", "আমাদের কথা শোনার জন্য।"] },
+      { icon: "🔊", roman: ["Speaker (Mouth)", "Jawab bol kar sunane ke liye."], en: ["Speaker (Mouth)", "Speaks answers out loud."], hi: ["स्पीकर (मुँह)", "बोलकर जवाब सुनाने के लिए।"], bn: ["স্পিকার (মুখ)", "কথা বলে উত্তর শোনানোর জন্য।"] },
+      { icon: "🔋", roman: ["Battery (Food)", "Robot ko kaam karne ki power deti hai."], en: ["Battery (Power)", "Gives energy to the robot."], hi: ["बैटरी (ऊर्जा)", "रोबोट को काम करने की शक्ति देती है।"], bn: ["ব্যাটারি (শক্তি)", "রোবটকে চলার শক্তি দেয়।"] },
+      { icon: "🦾", roman: ["Motor (Muscles)", "Hath-pair hilane ke liye."], en: ["Motor (Muscles)", "Moves arms and wheels."], hi: ["मोटर (मांसपेशी)", "हाथ-पैर और पहिए घुमाने के लिए।"], bn: ["মোটর (পেশী)", "হাত-পা ও চাকা ঘোরাতে সাহায্য করে।"] },
+      { icon: "📡", roman: ["Sensor (Skin)", "Doori aur takkar ko mehsoos karta hai."], en: ["Sensor (Touch)", "Detects distance and obstacles."], hi: ["सेंसर (स्पर्श)", "दूरी और रुकावट महसूस करता है।"], bn: ["সেন্সর (অনুভূতি)", "দূরত্ব ও বাধা বুঝতে পারে।"] },
+      { icon: "🛞", roman: ["Wheels (Legs)", "Aage-peeche chalne ke liye."], en: ["Wheels (Legs)", "Helps the robot move around."], hi: ["पहिए (पैर)", "आगे-पीछे चलने के लिए।"], bn: ["চাকা (পা)", "এদিক-ওদিক চলার জন্য।"] },
+      { icon: "💾", roman: ["Memory (Store)", "Photos aur baatein yaad rakhta hai."], en: ["Memory (Storage)", "Remembers facts and photos."], hi: ["मेमोरी (याददाश्त)", "फोटो और बातें याद रखता है।"], bn: ["মেমোরি (স্মৃতি)", "ছবি ও তথ্য মনে রাখে।"] },
+      { icon: "🛡️", roman: ["Body Frame", "Andar ke parts ko surakshit rakhta hai."], en: ["Body Frame", "Protects all inside parts."], hi: ["बॉडी फ्रेम", "अंदर के हिस्सों को सुरक्षित रखता है।"], bn: ["বডি ফ্রেম", "ভেতরের অংশগুলোকে সুরক্ষিত রাখে।"] }
+    ];
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderText();
+    }
+
+    function renderText() {
+      const t = i18n[currentLang];
+      document.getElementById('subtitleText').textContent = t.subtitle;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroDesc').textContent = t.heroDesc;
+      document.getElementById('listenLabel').textContent = t.listen;
+      document.getElementById('ch1Chip').textContent = t.ch1Chip;
+      document.getElementById('ch1Title').textContent = t.ch1Title;
+      document.getElementById('ch1Desc').textContent = t.ch1Desc;
+      document.getElementById('flow1').textContent = t.flow[0];
+      document.getElementById('flow2').textContent = t.flow[1];
+      document.getElementById('flow3').textContent = t.flow[2];
+      document.getElementById('ch2Chip').textContent = t.ch2Chip;
+      document.getElementById('ch2Title').textContent = t.ch2Title;
+      document.getElementById('ch2Sub').textContent = t.ch2Sub;
+      document.getElementById('slateTitle').textContent = t.slateTitle;
+      document.getElementById('slateDesc').textContent = t.slateDesc;
+      document.getElementById('navSeekho').textContent = t.nav[0];
+      document.getElementById('navQuiz').textContent = t.nav[1];
+      document.getElementById('navSlate').textContent = t.nav[2];
+      document.getElementById('navGame').textContent = t.nav[3];
+
+      const grid = document.getElementById('partsGrid');
+      grid.innerHTML = robotParts.map((p, idx) => `
+        <div class="part-card" onclick="speakText('${p[currentLang][0]}. ${p[currentLang][1]}')">
+          <div class="part-icon">${p.icon}</div>
+          <div class="part-title">${idx + 1}. ${p[currentLang][0]}</div>
+          <div class="part-desc">${p[currentLang][1]}</div>
+        </div>
+      `).join('');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = i18n[currentLang].speechCode;
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakCurrentHero() {
+      const t = i18n[currentLang];
+      speakText(t.heroTitle.replace('🤖','') + ' ' + t.heroDesc);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (id === 'slate') resizeSlate();
+    }
+
+    const quizData = [
+      { q: "Robot ki aankhein kaun sa part hota hai?", opts: ["Camera 👀", "Battery 🔋", "Wheels 🛞"], ans: 0 },
+      { q: "Robot ka dimag (brain) kise kehte hain?", opts: ["Speaker 🔊", "CPU 🧠", "Body 🛡️"], ans: 1 },
+      { q: "AI kaise seekhta hai?", opts: ["So kar", "Photos aur Data se 📊", "Paani peekar"], ans: 1 }
+    ];
+    let qIdx = 0;
+
+    function loadQuiz() {
+      const item = quizData[qIdx];
+      document.getElementById('quizQuestion').textContent = (qIdx + 1) + ". " + item.q;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('nextQuizBtn').style.display = 'none';
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = item.opts.map((o, i) => `<button class="quiz-option" onclick="answerQuiz(${i}, this)">${o}</button>`).join('');
+    }
+
+    function answerQuiz(i, btn) {
+      const item = quizData[qIdx];
+      document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+      if (i === item.ans) {
+        btn.classList.add('correct');
+        document.getElementById('quizFeedback').textContent = "Shabash! Bilkul sahi jawab! ⭐ +1";
+        addStar(1);
+      } else {
+        btn.classList.add('wrong');
+        document.getElementById('quizFeedback').textContent = "Koi baat nahi, agli baar sahi hoga!";
+      }
+      document.getElementById('nextQuizBtn').style.display = 'inline-block';
+    }
+
+    function nextQuiz() {
+      qIdx = (qIdx + 1) % quizData.length;
+      loadQuiz();
+    }
+
+    const canvas = document.getElementById('slateCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let brushColor = '#38bdf8';
+
+    function resizeSlate() {
+      canvas.width = canvas.offsetWidth || 320;
+      canvas.height = 290;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = brushColor;
+    }
+
+    function setBrush(c) { brushColor = c; ctx.strokeStyle = c; }
+    function clearSlate() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return { x: touch.clientX - r.left, y: touch.clientY - r.top };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('pointerup', () => drawing = false);
+
+    function openGame(num, btn) {
+      document.querySelectorAll('.game-box').forEach(b => b.classList.remove('active'));
+      document.getElementById('game-' + num).classList.add('active');
+      document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const sortItems = [
+      { emoji: "🗣️", name: "Voice Assistant", isAI: true },
+      { emoji: "🧸", name: "Teddy Bear", isAI: false },
+      { emoji: "🚗", name: "Self-Driving Car", isAI: true },
+      { emoji: "🪁", name: "Paper Kite", isAI: false }
+    ];
+    let sIdx = 0;
+    function loadSort() {
+      document.getElementById('sortEmoji').textContent = sortItems[sIdx].emoji;
+      document.getElementById('sortName').textContent = sortItems[sIdx].name;
+    }
+    function checkSort(ans) {
+      const ok = ans === sortItems[sIdx].isAI;
+      document.getElementById('sortMsg').textContent = ok ? "Sahi pehchana! ⭐ +1" : "Oops! Phir se try karo.";
+      if (ok) addStar(1);
+      sIdx = (sIdx + 1) % sortItems.length;
+      setTimeout(() => { document.getElementById('sortMsg').textContent = ''; loadSort(); }, 900);
+    }
+
+    const icons = ["🤖","🧠","👀","🔋","🤖","🧠","👀","🔋"];
+    let flipped = [], matched = 0;
+    function initMemory() {
+      const grid = document.getElementById('memoryGrid');
+      const shuffled = [...icons].sort(() => Math.random() - 0.5);
+      flipped = []; matched = 0;
+      grid.innerHTML = shuffled.map((em) => `<div class="mem-card" data-em="${em}" onclick="flipCard(this)">❓</div>`).join('');
+    }
+    function flipCard(el) {
+      if (el.textContent !== '❓' || flipped.length === 2) return;
+      el.textContent = el.dataset.em;
+      flipped.push(el);
+      if (flipped.length === 2) {
+        if (flipped[0].dataset.em === flipped[1].dataset.em) {
+          matched += 2; flipped = [];
+          if (matched === icons.length) addStar(2);
+        } else {
+          setTimeout(() => { flipped.forEach(c => c.textContent = '❓'); flipped = []; }, 600);
+        }
+      }
+    }
+
+    const patterns = [
+      { seq: ["🔴","🔵","🔴","🔵"], opts: ["🔴","🟢"], ans: "🔴" },
+      { seq: ["🤖","⭐","🤖","⭐"], opts: ["🌙","🤖"], ans: "🤖" }
+    ];
+    let pIdx = 0;
+    function loadPattern() {
+      const p = patterns[pIdx];
+      document.getElementById('patternRow').innerHTML = p.seq.map(x => `<span>${x}</span>`).join('') + `<span>❓</span>`;
+      document.getElementById('patternChoices').innerHTML = p.opts.map(o => `<button class="btn btn-outline" style="font-size:1.5rem;" onclick="checkPattern('${o}')">${o}</button>`).join('');
+    }
+    function checkPattern(choice) {
+      const ok = choice === patterns[pIdx].ans;
+      document.getElementById('patternMsg').textContent = ok ? "Awesome! Pattern sahi hai! ⭐ +1" : "Phir se dekho!";
+      if (ok) addStar(1);
+      pIdx = (pIdx + 1) % patterns.length;
+      setTimeout(() => { document.getElementById('patternMsg').textContent = ''; loadPattern(); }, 900);
+    }
+
+    let rx = 0, ry = 0, tx = 2, ty = 2;
+    function renderCmd() {
+      const g = document.getElementById('cmdGrid');
+      let html = '';
+      for (let y = 0; y < 3; y++) {
+        for (let x = 0; x < 3; x++) {
+          let c = '';
+          if (x === rx && y === ry) c = '🤖';
+          else if (x === tx && y === ty) c = '⭐';
+          html += `<div class="cmd-cell">${c}</div>`;
+        }
+      }
+      g.innerHTML = html;
+    }
+    function moveRobo(dx, dy) {
+      rx = Math.max(0, Math.min(2, rx + dx));
+      ry = Math.max(0, Math.min(2, ry + dy));
+      renderCmd();
+      if (rx === tx && ry === ty) {
+        document.getElementById('cmdMsg').textContent = "Jeet gaye! ⭐ +1";
+        addStar(1);
+        setTimeout(() => {
+          rx = 0; ry = 0;
+          tx = Math.floor(Math.random() * 2) + 1;
+          ty = Math.floor(Math.random() * 2) + 1;
+          document.getElementById('cmdMsg').textContent = '';
+          renderCmd();
+        }, 900);
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    renderText();
+    loadQuiz();
+    loadSort();
+    initMemory();
+    loadPattern();
+    renderCmd();
+  </script>
+</body>
+</html>
