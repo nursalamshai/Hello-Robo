@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hello-robo-v2';
+const CACHE_NAME = 'hello-robo-v6-final';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

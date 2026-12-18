@@ -3,8 +3,8 @@
   "short_name": "Hello Robo",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#080d1a",
-  "theme_color": "#0b1121",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
   "icons": [
     {
       "src": "icon.svg",

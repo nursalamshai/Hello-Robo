@@ -3,42 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1121" />
+  <meta name="theme-color" content="#070b14" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <title>Hello Robo - 4-Language AI & Fun Lab</title>
+  <title>Hello Robo - Kids & Parents AI Lab</title>
   <style>
     :root {
-      --bg: #080d1a;
-      --card: #121c33;
-      --card-light: #1a2744;
-      --accent: #00d2ff;
-      --accent2: #3a7bd5;
-      --gold: #ffd700;
-      --text: #f0f6fc;
+      --bg: #070b14;
+      --card: #10192e;
+      --card-2: #172442;
+      --accent: #38bdf8;
+      --accent-parent: #a855f7;
+      --gold: #facc15;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --success: #10b981;
       --danger: #ef4444;
-      --radius: 18px;
+      --radius: 20px;
+    }
+
+    body.parent-mode {
+      --accent: #c084fc;
+      --bg: #0d0718;
+      --card: #1a102e;
+      --card-2: #251742;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #132247 0%, var(--bg) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.16), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 86px;
+      padding-bottom: 92px;
       overflow-x: hidden;
+      transition: background 0.3s ease;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(8, 13, 26, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 60;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(14px);
       padding: 12px 16px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
@@ -50,72 +61,117 @@
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
 
     .logo-3d {
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: linear-gradient(145deg, #1d4ed8, #06b6d4);
+      background: linear-gradient(145deg, #2563eb, #06b6d4);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 210, 255, 0.35), inset 0 2px 4px rgba(255,255,255,0.4);
+      box-shadow: 0 8px 18px rgba(6, 182, 212, 0.38), inset 0 2px 4px rgba(255,255,255,0.45);
       flex-shrink: 0;
+    }
+
+    body.parent-mode .logo-3d {
+      background: linear-gradient(145deg, #7e22ce, #c084fc);
+      box-shadow: 0 8px 18px rgba(168, 85, 247, 0.4);
     }
 
     .brand h1 {
       font-size: 1.25rem;
+      font-weight: 800;
       background: linear-gradient(90deg, #38bdf8, #a5f3fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-weight: 800;
       line-height: 1.1;
     }
 
-    .brand p { font-size: 0.75rem; color: var(--muted); }
+    body.parent-mode .brand h1 {
+      background: linear-gradient(90deg, #d8b4fe, #f0abfc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
     .star-badge {
-      background: rgba(255, 215, 0, 0.14);
-      border: 1.5px solid rgba(255, 215, 0, 0.6);
+      background: rgba(250, 204, 21, 0.14);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
       color: var(--gold);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.18);
+      gap: 4px;
+    }
+
+    /* Mode Switcher: Kids / Parents */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.05);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mode-btn.active-kids {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #03101d;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    }
+
+    .mode-btn.active-parent {
+      background: linear-gradient(135deg, #9333ea, #c084fc);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.5);
     }
 
     .lang-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 9px;
     }
 
     .lang-btn {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.12);
       color: var(--muted);
-      padding: 7px 4px;
+      padding: 6px 4px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .lang-btn.active {
-      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      background: var(--accent);
       color: #03101d;
       border-color: transparent;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
     }
 
-    main { padding: 16px; max-width: 680px; margin: 0 auto; }
+    main { padding: 14px 16px; max-width: 720px; margin: 0 auto; }
 
     .tab-section { display: none; animation: fadeIn 0.25s ease; }
     .tab-section.active { display: block; }
@@ -126,137 +182,272 @@
     }
 
     .card {
-      background: linear-gradient(160deg, var(--card), #0f172a);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(160deg, var(--card-2), var(--card));
+      border: 1px solid rgba(255,255,255,0.09);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.35);
     }
 
     .hero-card {
       display: flex;
       gap: 14px;
       align-items: center;
-      background: linear-gradient(135deg, #162b56 0%, #0f1d3a 100%);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    body.parent-mode .hero-card {
+      border-color: rgba(192, 132, 252, 0.45);
     }
 
     .robo-avatar-box {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #1e3a8a, #0f172a);
-      border: 2px solid rgba(56, 189, 248, 0.4);
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #1d4ed8, #0f172a);
+      border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
-    .hero-text h2 { font-size: 1.15rem; margin-bottom: 6px; line-height: 1.25; }
-    .hero-text p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
+    .hero-text h2 { font-size: 1.06rem; margin-bottom: 4px; line-height: 1.25; }
+    .hero-text p { font-size: 0.82rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 8px; }
 
     .speak-btn {
       background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #fff;
+      color: #03101d;
       border: none;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
+      font-weight: 800;
+      font-size: 0.76rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    body.parent-mode .speak-btn {
+      background: linear-gradient(135deg, #9333ea, #c084fc);
+      color: #fff;
     }
 
     .chip {
-      display: inline-block;
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .flow-diagram {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-      background: rgba(0,0,0,0.25);
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px dashed rgba(56, 189, 248, 0.35);
-      text-align: center;
-    }
-
-    .flow-box {
-      background: var(--card-light);
-      padding: 10px 6px;
-      border-radius: 12px;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 700;
     }
 
-    .flow-box span { display: block; font-size: 1.5rem; margin-bottom: 4px; }
+    .prog-wrap {
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
 
-    .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    /* Accordion Book */
+    .part-accordion {
+      background: linear-gradient(160deg, var(--card-2), var(--card));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .part-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-top: 10px;
+      text-align: left;
+      cursor: pointer;
     }
 
+    .part-header-left { display: flex; align-items: center; gap: 11px; }
+
+    .part-num-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    body.parent-mode .part-num-badge {
+      background: linear-gradient(135deg, #7e22ce, #c084fc);
+    }
+
+    .part-title-text { font-size: 0.96rem; font-weight: 800; color: #f0f9ff; }
+    .part-meta-text { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .chevron { font-size: 0.95rem; color: var(--accent); transition: transform 0.25s ease; }
+    .part-accordion.open .chevron { transform: rotate(180deg); }
+
+    .part-body { display: none; padding: 0 12px 12px 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .part-accordion.open .part-body { display: block; animation: fadeIn 0.22s ease; }
+
+    .chapter-acc {
+      background: rgba(6, 10, 20, 0.65);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chapter-btn-left { display: flex; align-items: center; gap: 8px; }
+    .ch-chevron { font-size: 0.82rem; color: #94a3b8; transition: transform 0.2s ease; }
+    .chapter-acc.open .ch-chevron { transform: rotate(180deg); color: var(--gold); }
+
+    .chapter-content { display: none; padding: 0 13px 13px 13px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .chapter-acc.open .chapter-content { display: block; animation: fadeIn 0.2s ease; }
+
+    .chapter-desc { font-size: 0.85rem; color: #cbd5e1; line-height: 1.55; margin: 10px 0; }
+
+    .diagram-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 5px;
+      background: rgba(3, 8, 20, 0.65);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .diag-node {
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 8px 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      line-height: 1.25;
+    }
+
+    .diag-node span { display: block; font-size: 1.3rem; margin-bottom: 3px; }
+    .diag-arrow { color: var(--gold); font-weight: 900; font-size: 0.9rem; }
+
+    .ch-actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+    .done-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .done-btn.completed { background: var(--success); color: #052e16; border-color: transparent; }
+
+    .parts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     .part-card {
-      background: var(--card-light);
+      background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s;
+    }
+    .part-icon { font-size: 1.6rem; margin-bottom: 4px; }
+    .part-title { font-size: 0.84rem; font-weight: 800; color: #e0f2fe; margin-bottom: 2px; }
+    .part-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+
+    /* Parent Tip Card */
+    .parent-tip {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: #f3e8ff;
+      line-height: 1.45;
     }
 
-    .part-card:active { transform: scale(0.97); }
-    .part-card:hover { border-color: var(--accent); }
-    .part-icon { font-size: 1.9rem; margin-bottom: 6px; }
-    .part-title { font-size: 0.9rem; font-weight: 800; color: #e0f2fe; margin-bottom: 4px; }
-    .part-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    /* Swipe hint */
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
 
+    /* Quiz */
     .quiz-option {
       width: 100%;
       text-align: left;
-      background: var(--card-light);
+      background: var(--card-2);
       border: 1.5px solid rgba(255,255,255,0.1);
       color: var(--text);
       padding: 12px 14px;
       border-radius: 12px;
       margin-top: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--success); color: #a7f3d0; }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fecaca; }
 
-    .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #a7f3d0; }
-    .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
-
+    /* Slate */
     #slateCanvas {
       width: 100%;
       height: 290px;
-      background: #0f172a;
+      background: #0b1224;
       border: 2px solid rgba(56, 189, 248, 0.45);
       border-radius: 14px;
       touch-action: none;
       display: block;
     }
-
     .color-row { display: flex; gap: 8px; margin: 10px 0; align-items: center; flex-wrap: wrap; }
     .color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
 
@@ -265,17 +456,17 @@
       color: #fff;
       border: none;
       padding: 9px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-
     .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: var(--text); }
 
+    /* Games */
     .game-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .game-tab-btn {
-      background: var(--card-light);
+      background: var(--card-2);
       border: 1px solid rgba(255,255,255,0.1);
       color: var(--text);
       padding: 10px;
@@ -285,14 +476,13 @@
       cursor: pointer;
     }
     .game-tab-btn.active { background: linear-gradient(135deg, #06b6d4, #3b82f6); border-color: transparent; }
-
     .game-box { display: none; }
     .game-box.active { display: block; }
 
     .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .mem-card {
       aspect-ratio: 1;
-      background: var(--card-light);
+      background: var(--card-2);
       border: 1.5px solid rgba(56, 189, 248, 0.35);
       border-radius: 12px;
       font-size: 1.5rem;
@@ -303,11 +493,10 @@
     }
 
     .pattern-row { display: flex; justify-content: center; gap: 10px; font-size: 2rem; margin: 14px 0; }
-
     .cmd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; margin: 12px auto; }
     .cmd-cell {
       aspect-ratio: 1;
-      background: #0f172a;
+      background: #0b1224;
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 10px;
       display: flex;
@@ -316,20 +505,20 @@
       font-size: 1.6rem;
     }
 
+    /* Bottom Nav */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(8, 13, 26, 0.96);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.96);
+      backdrop-filter: blur(14px);
       border-top: 1px solid rgba(255,255,255,0.1);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px;
-      z-index: 60;
+      z-index: 70;
     }
-
     .nav-btn {
       background: none;
       border: none;
@@ -342,8 +531,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .nav-btn.active { color: #38bdf8; }
+    .nav-btn.active { color: var(--accent); }
     .nav-icon { font-size: 1.35rem; }
   </style>
 </head>
@@ -353,7 +541,7 @@
     <div class="header-top">
       <div class="brand">
         <div class="logo-3d">
-          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
             <rect x="14" y="18" width="36" height="28" rx="10" fill="#e0f2fe"/>
             <rect x="20" y="24" width="24" height="14" rx="5" fill="#0f172a"/>
             <circle cx="27" cy="31" r="3" fill="#38bdf8"/>
@@ -366,10 +554,16 @@
         </div>
         <div>
           <h1>Hello Robo</h1>
-          <p id="subtitleText">4-Language AI & Fun Lab</p>
+          <p id="subtitleText">Kids & Parents AI Book</p>
         </div>
       </div>
       <div class="star-badge">⭐ <span id="starCount">3</span></div>
+    </div>
+
+    <!-- ONE-TAP KIDS / PARENTS SWITCHER -->
+    <div class="mode-switch">
+      <button class="mode-btn active-kids" id="btnKids" onclick="setMode('kids')">🧒 Kids Mode</button>
+      <button class="mode-btn" id="btnParents" onclick="setMode('parents')">👨‍👩‍👧 Parents Mode</button>
     </div>
 
     <div class="lang-bar">
@@ -381,11 +575,11 @@
   </header>
 
   <main>
-    <!-- TAB 1: SEEKHO -->
+    <!-- TAB 1: SEEKHO (Book + Dropdown) -->
     <section id="tab-seekho" class="tab-section active">
       <div class="card hero-card">
         <div class="robo-avatar-box">
-          <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
             <rect x="12" y="16" width="40" height="30" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="3"/>
             <rect x="19" y="23" width="26" height="15" rx="6" fill="#0b1121"/>
             <circle cx="27" cy="30" r="3.2" fill="#00e5ff"/>
@@ -399,29 +593,39 @@
         </div>
         <div class="hero-text">
           <h2 id="heroTitle">Hi Dost! Main hoon Hello Robo! 🤖</h2>
-          <p id="heroDesc">Chalo rang-birange diagrams aur mazedaar games ke sath AI aur smart cheezein seekhein!</p>
+          <p id="heroDesc">Part par tap karo → Chapter kholo → Diagram dekho aur Suno button se seekho!</p>
           <button class="speak-btn" onclick="speakCurrentHero()">🔊 <span id="listenLabel">Suno</span></button>
         </div>
       </div>
 
-      <div class="card">
-        <span class="chip" id="ch1Chip">Chapter 1</span>
-        <h3 id="ch1Title" style="margin-bottom:8px;">AI Kya Hota Hai?</h3>
-        <p id="ch1Desc" style="color:#cbd5e1; font-size:0.9rem; line-height:1.5;">
-          AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se seekhta hai!
-        </p>
-        <div class="flow-diagram">
-          <div class="flow-box"><span>👀</span><div id="flow1">Dekhta hai</div></div>
-          <div class="flow-box"><span>🧠</span><div id="flow2">Seekhta hai</div></div>
-          <div class="flow-box"><span>🤖</span><div id="flow3">Jawab deta hai</div></div>
+      <div class="swipe-hint" id="swipeHint">👆 Neeche swipe-up karke aasani se padhein • Upar se Kids / Parents mode badlein</div>
+
+      <div class="card" style="padding:12px 16px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+          <span id="progLabel">📚 Reading Progress (10 Chapters)</span>
+          <span id="progText" style="color:#4ade80;">0 / 10</span>
         </div>
+        <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
       </div>
 
-      <div class="card">
-        <span class="chip" id="ch2Chip">Chapter 2 • 10 Robot Parts</span>
-        <h3 id="ch2Title" style="margin-bottom:6px;">Robot ke 10 Mukhya Parts</h3>
-        <p id="ch2Sub" style="color:var(--muted); font-size:0.8rem; margin-bottom:10px;">Kisi bhi part par tap karo aur Hello Robo se suno!</p>
-        <div class="parts-grid" id="partsGrid"></div>
+      <!-- Nested Accordion: Part -> Chapter -> Diagram + Audio -->
+      <div id="bookContainer"></div>
+
+      <!-- Bonus 10 Robot Parts Dropdown -->
+      <div class="part-accordion" id="partsAcc">
+        <button class="part-header" onclick="togglePart('partsAcc')">
+          <div class="part-header-left">
+            <div class="part-num-badge" style="background:linear-gradient(135deg,#059669,#10b981);">⚙️</div>
+            <div>
+              <div class="part-title-text" id="partsTitle">Robot ke 10 Mukhya Parts</div>
+              <div class="part-meta-text" id="partsSub">Tap karke kholo aur har part ke bare mein suno</div>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="part-body">
+          <div class="parts-grid" id="partsGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -429,7 +633,7 @@
     <section id="tab-quiz" class="tab-section">
       <div class="card">
         <span class="chip">Quiz Time 🎯</span>
-        <h3 id="quizQuestion" style="margin-bottom:12px;">Loading...</h3>
+        <h3 id="quizQuestion" style="margin:10px 0 12px 0;">Loading...</h3>
         <div id="quizOptions"></div>
         <p id="quizFeedback" style="margin-top:12px; font-weight:700; font-size:0.9rem;"></p>
         <button class="btn" id="nextQuizBtn" style="margin-top:12px; display:none;" onclick="nextQuiz()">Next Question ➡️</button>
@@ -440,7 +644,7 @@
     <section id="tab-slate" class="tab-section">
       <div class="card">
         <span class="chip">Magic Slate 🎨</span>
-        <h3 id="slateTitle" style="margin-bottom:6px;">Apna Robot Banao!</h3>
+        <h3 id="slateTitle" style="margin:8px 0 4px 0;">Apna Robot Banao!</h3>
         <p id="slateDesc" style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Ungli se screen par draw karo ya rang chuno.</p>
         <canvas id="slateCanvas"></canvas>
         <div class="color-row">
@@ -526,7 +730,9 @@
 
   <script>
     let currentLang = 'roman';
+    let currentMode = 'kids'; // 'kids' or 'parents'
     let stars = Number(localStorage.getItem('hello_robo_stars') || 3);
+    let completed = JSON.parse(localStorage.getItem('hello_robo_done_ch') || '[]');
     document.getElementById('starCount').textContent = stars;
 
     function addStar(n = 1) {
@@ -535,141 +741,392 @@
       document.getElementById('starCount').textContent = stars;
     }
 
-    const i18n = {
+    function setMode(mode) {
+      currentMode = mode;
+      document.body.classList.toggle('parent-mode', mode === 'parents');
+      document.getElementById('btnKids').className = 'mode-btn' + (mode === 'kids' ? ' active-kids' : '');
+      document.getElementById('btnParents').className = 'mode-btn' + (mode === 'parents' ? ' active-parent' : '');
+      renderAll();
+    }
+
+    const ui = {
       roman: {
-        subtitle: "4-Language AI & Fun Lab",
-        heroTitle: "Hi Dost! Main hoon Hello Robo! 🤖",
-        heroDesc: "Chalo rang-birange diagrams aur mazedaar games ke sath AI aur smart cheezein seekhein!",
+        kidsSub: "Kids Mode • Easy & Fun AI Book",
+        parSub: "Parents Mode • Guide & Safe AI",
+        kidsHeroT: "Hi Dost! Main hoon Hello Robo! 🤖",
+        kidsHeroD: "Part par tap karo → Chapter kholo → Diagram dekho aur Suno button se seekho!",
+        parHeroT: "Namaste Parents! AI Learning Guide 👨‍👩‍👧",
+        parHeroD: "Yahan har chapter mein practical aur safe tips hain taaki aap bacche ko aasani se samjha sakein.",
         listen: "Suno",
-        ch1Chip: "Chapter 1",
-        ch1Title: "AI Kya Hota Hai?",
-        ch1Desc: "AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se seekhta hai!",
-        flow: ["Dekhta hai", "Seekhta hai", "Jawab deta hai"],
-        ch2Chip: "Chapter 2 • 10 Robot Parts",
-        ch2Title: "Robot ke 10 Mukhya Parts",
-        ch2Sub: "Kisi bhi part par tap karo aur Hello Robo se suno!",
+        done: "Padh Liya ✅",
+        markDone: "Mark Done",
+        progLabel: "📚 Reading Progress (10 Chapters)",
+        partsTitle: "Robot ke 10 Mukhya Parts",
+        partsSub: "Tap karke kholo aur har part ke bare mein suno",
         slateTitle: "Apna Robot Banao!",
         slateDesc: "Ungli se screen par draw karo ya rang chuno.",
+        swipeHint: "👆 Neeche swipe-up karke padhein • Upar se Kids / Parents mode badlein",
         nav: ["Seekho", "Quiz", "Slate", "Game"],
         speechCode: "hi-IN"
       },
       en: {
-        subtitle: "4-Language AI & Fun Lab",
-        heroTitle: "Hi Friend! I am Hello Robo! 🤖",
-        heroDesc: "Let's learn AI and smart robots with colorful diagrams and fun games!",
+        kidsSub: "Kids Mode • Easy & Fun AI Book",
+        parSub: "Parents Mode • Guide & Safe AI",
+        kidsHeroT: "Hi Friend! I am Hello Robo! 🤖",
+        kidsHeroD: "Tap a Part → Open a Chapter → View Diagram & tap Listen to learn!",
+        parHeroT: "Hello Parents! AI Learning Guide 👨‍👩‍👧",
+        parHeroD: "Every chapter here includes simple, practical guidance and safety tips to teach your child.",
         listen: "Listen",
-        ch1Chip: "Chapter 1",
-        ch1Title: "What is AI?",
-        ch1Desc: "AI is a smart computer brain. Just like kids learn by seeing and listening, AI learns from lots of pictures and words!",
-        flow: ["Sees Data", "Learns", "Answers"],
-        ch2Chip: "Chapter 2 • 10 Robot Parts",
-        ch2Title: "10 Main Parts of a Robot",
-        ch2Sub: "Tap any part to hear Hello Robo explain it!",
+        done: "Completed ✅",
+        markDone: "Mark Done",
+        progLabel: "📚 Reading Progress (10 Chapters)",
+        partsTitle: "10 Main Parts of a Robot",
+        partsSub: "Tap to open and listen to each part",
         slateTitle: "Draw Your Robot!",
         slateDesc: "Draw with your finger and pick cool colors.",
+        swipeHint: "👆 Swipe up to read smoothly • Switch Kids / Parents mode above",
         nav: ["Learn", "Quiz", "Slate", "Games"],
         speechCode: "en-US"
       },
       hi: {
-        subtitle: "4-भाषा AI और मज़ेदार लैब",
-        heroTitle: "नमस्ते दोस्त! मैं हूँ Hello Robo! 🤖",
-        heroDesc: "चलो रंग-बिरंगे डायग्राम और मज़ेदार गेम्स के साथ AI और स्मार्ट रोबोट सीखें!",
+        kidsSub: "बच्चों का मोड • आसान AI बुक",
+        parSub: "पेरेंट्स मोड • गाइड और सुरक्षित AI",
+        kidsHeroT: "नमस्ते दोस्त! मैं हूँ Hello Robo! 🤖",
+        kidsHeroD: "पार्ट पर टैप करें → अध्याय खोलें → डायग्राम देखें और सुनो बटन से सीखें!",
+        parHeroT: "नमस्ते पेरेंट्स! AI गाइड 👨‍👩‍👧",
+        parHeroD: "यहाँ हर अध्याय में सरल समझ और सुरक्षित AI टिप्स दिए गए हैं ताकि आप बच्चों को आसानी से सिखा सकें।",
         listen: "सुनो",
-        ch1Chip: "अध्याय 1",
-        ch1Title: "AI क्या होता है?",
-        ch1Desc: "AI एक स्मार्ट कंप्यूटर दिमाग है। जैसे बच्चे देखकर और सुनकर सीखते हैं, वैसे ही AI बहुत सारी फोटो और बातों से सीखता है!",
-        flow: ["देखता है", "सीखता है", "जवाब देता है"],
-        ch2Chip: "अध्याय 2 • 10 रोबोट पार्ट्स",
-        ch2Title: "रोबोट के 10 मुख्य हिस्से",
-        ch2Sub: "किसी भी हिस्से पर टैप करें और सुनें!",
+        done: "पढ़ लिया ✅",
+        markDone: "पूरा हुआ",
+        progLabel: "📚 पढ़ाई की प्रगति (10 अध्याय)",
+        partsTitle: "रोबोट के 10 मुख्य हिस्से",
+        partsSub: "टैप करके खोलें और हर हिस्से के बारे में सुनें",
         slateTitle: "अपना रोबोट बनाओ!",
         slateDesc: "उंगली से स्क्रीन पर चित्र बनाओ और रंग चुनो।",
+        swipeHint: "👆 नीचे स्वाइप-अप करके पढ़ें • ऊपर से बच्चों / पेरेंट्स मोड बदलें",
         nav: ["सीखो", "क्विज़", "स्लेट", "गेम"],
         speechCode: "hi-IN"
       },
       bn: {
-        subtitle: "৪-ভাষার AI ও মজার ল্যাব",
-        heroTitle: "হাই বন্ধু! আমি Hello Robo! 🤖",
-        heroDesc: "চলো রঙিন ডায়াগ্রাম আর মজার গেমের সাথে AI এবং স্মার্ট রোবট শিখি!",
+        kidsSub: "কিডস মোড • সহজ AI বই",
+        parSub: "প্যারেন্টস মোড • গাইড ও নিরাপদ AI",
+        kidsHeroT: "হাই বন্ধু! আমি Hello Robo! 🤖",
+        kidsHeroD: "পার্টে ট্যাপ করো → অধ্যায় খোলো → ডায়াগ্রাম দেখো ও শোনো বাটনে শেখো!",
+        parHeroT: "নমস্কার প্যারেন্টস! AI গাইড 👨‍👩‍👧",
+        parHeroD: "এখানে প্রতিটি অধ্যায়ে সহজ ব্যাখ্যা ও নিরাপদ AI টিপস আছে, যাতে আপনি বাচ্চাকে সহজে শেখাতে পারেন।",
         listen: "শোনো",
-        ch1Chip: "অধ্যায় ১",
-        ch1Title: "AI কী?",
-        ch1Desc: "AI হলো একটি স্মার্ট কম্পিউটার মস্তিষ্ক। বাচ্চারা যেমন দেখে ও শুনে শেখে, AI-ও তেমন অনেক ছবি ও কথা থেকে শেখে!",
-        flow: ["দেখে", "শেখে", "উত্তর দেয়"],
-        ch2Chip: "অধ্যায় ২ • ১০টি রোবট পার্টস",
-        ch2Title: "রোবটের ১০টি প্রধান অংশ",
-        ch2Sub: "যেকোনো অংশে ট্যাপ করে শোনো!",
+        done: "পড়া হয়েছে ✅",
+        markDone: "সম্পন্ন",
+        progLabel: "📚 পড়ার অগ্রগতি (১০টি অধ্যায়)",
+        partsTitle: "রোবটের ১০টি প্রধান অংশ",
+        partsSub: "ট্যাপ করে খোলো এবং প্রতিটি অংশ সম্পর্কে শোনো",
         slateTitle: "তোমার রোবট আঁকো!",
         slateDesc: "আঙুল দিয়ে আঁকো এবং পছন্দের রঙ নাও।",
+        swipeHint: "👆 নিচে সোয়াইপ-আপ করে পড়ুন • উপর থেকে কিডস / প্যারেন্টস মোড বদলান",
         nav: ["শেখো", "কুইজ", "স্লেট", "গেম"],
         speechCode: "bn-IN"
       }
     };
 
+    const bookParts = [
+      {
+        id: 'p1', num: '1',
+        title: { roman: "Part 1: Basic AI Samajh", en: "Part 1: Basic AI", hi: "पार्ट 1: AI की बुनियादी समझ", bn: "পার্ট ১: AI-এর প্রাথমিক ধারণা" },
+        meta: { roman: "Chapters 1 – 3", en: "Chapters 1 – 3", hi: "अध्याय 1 – 3", bn: "অধ্যায় ১ – ৩" },
+        chapters: [
+          {
+            id: 1, icons: ["👀", "🧠", "🤖"],
+            tip: {
+              roman: "💡 Parents Guide: Bacche ko batayein ki AI koi jadoo nahi, balki computer ka seekhne wala dimag hai jo examples se seekhta hai.",
+              en: "💡 Parent Guide: Explain that AI is not magic—it is a computer program that learns from examples just like we do.",
+              hi: "💡 पेरेंट्स गाइड: बच्चे को समझाएं कि AI कोई जादू नहीं है, बल्कि उदाहरणों से सीखने वाला कंप्यूटर प्रोग्राम है।",
+              bn: "💡 প্যারেন্টস গাইড: বাচ্চাকে বোঝান যে AI কোনো জাদু নয়, এটি উদাহরণ দেখে শেখা একটি কম্পিউটার প্রোগ্রাম।"
+            },
+            roman: { t: "Ch 1: AI Kya Hota Hai?", d: "AI ek smart computer dimag hai. Jaise bacche dekh kar aur sun kar seekhte hain, waise hi AI bahut saari photos aur baaton se seekhta hai!", f: ["Dekhta hai", "Seekhta hai", "Jawab deta hai"] },
+            en: { t: "Ch 1: What is AI?", d: "AI is a smart computer brain. Just like kids learn by seeing and listening, AI learns from lots of pictures and words!", f: ["Sees Data", "Learns", "Answers"] },
+            hi: { t: "अध्याय 1: AI क्या होता है?", d: "AI एक स्मार्ट कंप्यूटर दिमाग है। जैसे बच्चे देखकर और सुनकर सीखते हैं, वैसे ही AI बहुत सारी फोटो और बातों से सीखता है!", f: ["देखता है", "सीखता है", "जवाब देता है"] },
+            bn: { t: "অধ্যায় ১: AI কী?", d: "AI হলো একটি স্মার্ট কম্পিউটার মস্তিষ্ক। বাচ্চারা যেমন দেখে ও শুনে শেখে, AI-ও তেমন অনেক ছবি ও কথা থেকে শেখে!", f: ["দেখে", "শেখে", "উত্তর দেয়"] }
+          },
+          {
+            id: 2, icons: ["⚙️", "💻", "🤝"],
+            tip: {
+              roman: "💡 Parents Guide: Ghar ke pankhe (normal machine) aur phone ke voice assistant (smart machine) ka farq dikhayein.",
+              en: "💡 Parent Guide: Compare a normal ceiling fan with a smartphone voice assistant to show the difference.",
+              hi: "💡 पेरेंट्स गाइड: घर के पंखे (सामान्य मशीन) और फोन के वॉइस असिस्टेंट (स्मार्ट मशीन) का फर्क दिखाएं।",
+              bn: "💡 প্যারেন্টস গাইড: ঘরের পাখা (সাধারণ মেশিন) এবং ফোনের ভয়েস অ্যাসিস্ট্যান্টের (স্মার্ট মেশিন) পার্থক্য দেখান।"
+            },
+            roman: { t: "Ch 2: Machine vs Smart Machine", d: "Pankha ya cycle sirf button/pedal se chalti hai. Smart machine (AI) aas-paas ki cheezein samajh kar khud sahi kaam karti hai.", f: ["Normal Machine", "Smart Sensor", "Khud Faisla"] },
+            en: { t: "Ch 2: Machine vs Smart Machine", d: "A fan or bicycle only moves when switched or pedaled. A smart AI machine senses its surroundings and decides what to do.", f: ["Normal Machine", "Smart Sensor", "Smart Action"] },
+            hi: { t: "अध्याय 2: सामान्य vs स्मार्ट मशीन", d: "पंखा या साइकिल सिर्फ बटन या पैडल से चलती है। स्मार्ट मशीन आसपास देखकर खुद सही काम करती है।", f: ["सामान्य मशीन", "स्मार्ट सेंसर", "खुद फैसला"] },
+            bn: { t: "অধ্যায় ২: সাধারণ ও স্মার্ট মেশিন", d: "পাখা বা সাইকেল শুধু সুইচ বা প্যাডেলে চলে। স্মার্ট মেশিন চারপাশ বুঝে নিজেই সঠিক কাজ করে।", f: ["সাধারণ মেশিন", "স্মার্ট সেন্সর", "নিজে সিদ্ধান্ত"] }
+          },
+          {
+            id: 3, icons: ["📚", "🔍", "🎯"],
+            tip: {
+              roman: "💡 Parents Guide: Galat ya kachra data dene par AI galat jawab de sakta hai—isliye sach aur sahi jaankari zaroori hai.",
+              en: "💡 Parent Guide: If AI receives messy or wrong data, its answers will be wrong too.",
+              hi: "💡 पेरेंट्स गाइड: गलत डेटा मिलने पर AI गलत जवाब दे सकता है, इसलिए हमेशा सही जानकारी का महत्व समझाएं।",
+              bn: "💡 প্যারেন্টস গাইড: ভুল ডেটা দিলে AI ভুল উত্তর দিতে পারে—তাই সঠিক তথ্যের গুরুত্ব বোঝান।"
+            },
+            roman: { t: "Ch 3: Data Kya Hota Hai?", d: "Photos, aawaz, numbers aur kitabon ki jaankari ko Data kehte hain. Jitna achha data, utna hi smart AI!", f: ["Photos & Audio", "Pattern Check", "Sahi Jawab"] },
+            en: { t: "Ch 3: What is Data?", d: "Pictures, voices, numbers, and stories are called Data. Better data makes AI smarter!", f: ["Photos & Audio", "Pattern Check", "Right Answer"] },
+            hi: { t: "अध्याय 3: डेटा (Data) क्या होता है?", d: "फोटो, आवाज़, नंबर और किताबों की जानकारी को डेटा कहते हैं। जितना अच्छा डेटा, उतना ही स्मार्ट AI!", f: ["फोटो और आवाज़", "पैटर्न खोजे", "सही जवाब"] },
+            bn: { t: "অধ্যায় ৩: ডেটা (Data) কী?", d: "ছবি, আওয়াজ, সংখ্যা ও তথ্যের ভাণ্ডারকে ডেটা বলে। ডেটা যত ভালো, AI তত স্মার্ট!", f: ["ছবি ও আওয়াজ", "প্যাটার্ন খোঁজে", "সঠিক উত্তর"] }
+          }
+        ]
+      },
+      {
+        id: 'p2', num: '2',
+        title: { roman: "Part 2: AI Dekhna, Sunna & Samajhna", en: "Part 2: Seeing, Hearing & Patterns", hi: "पार्ट 2: देखना, सुनना और पैटर्न", bn: "পার্ট ২: দেখা, শোনা ও প্যাটার্ন" },
+        meta: { roman: "Chapters 4 – 6", en: "Chapters 4 – 6", hi: "अध्याय 4 – 6", bn: "অধ্যায় ৪ – ৬" },
+        chapters: [
+          {
+            id: 4, icons: ["📷", "🧩", "🐱"],
+            tip: {
+              roman: "💡 Parents Guide: Face unlock ya Google Lens dikha kar batayein ki AI shapes aur colors kaise pehchanta hai.",
+              en: "💡 Parent Guide: Show Face Unlock or Google Lens to demonstrate image recognition in real life.",
+              hi: "💡 पेरेंट्स गाइड: फोन का फेस अनलॉक या फोटो सर्च दिखाकर समझाएं कि AI चेहरा और वस्तुएँ कैसे पहचानता है।",
+              bn: "💡 প্যারেন্টস গাইড: ফোনের ফেস আনলক বা ফটো সার্চ দেখিয়ে বোঝান AI কীভাবে ছবি চেনে।"
+            },
+            roman: { t: "Ch 4: AI Photos Kaise Dekhta Hai?", d: "Camera ke zariye AI har photo ke rang aur shapes (gola, tikona) dekhta hai aur batata hai ki billi hai ya kutta.", f: ["Camera Photo", "Shape Match", "Pehchaan"] },
+            en: { t: "Ch 4: How AI Sees Pictures", d: "Using a camera, AI looks at colors and shapes in a picture to tell whether it is a cat, dog, or car.", f: ["Camera Photo", "Shape Match", "Recognize"] },
+            hi: { t: "अध्याय 4: AI फोटो कैसे देखता है?", d: "कैमरे से AI हर फोटो के रंग और आकार देखकर पहचानता है कि वह बिल्ली है, कुत्ता है या कार।", f: ["कैमरा फोटो", "आकार मिलान", "पहचान"] },
+            bn: { t: "অধ্যায় ৪: AI ছবি কীভাবে দেখে?", d: "ক্যামেরা দিয়ে AI ছবির রঙ ও আকার দেখে বলে দিতে পারে সেটি বিড়াল, কুকুর না গাড়ি।", f: ["ক্যামেরা ছবি", "আকার মেলানো", "চিনে নেওয়া"] }
+          },
+          {
+            id: 5, icons: ["🎙️", "💬", "🔊"],
+            tip: {
+              roman: "💡 Parents Guide: Voice apps ko hamesha clear aur chhote vakya bolne ki aadat bacchon mein dalen.",
+              en: "💡 Parent Guide: Practice speaking short, clear sentences when using voice assistants with kids.",
+              hi: "💡 पेरेंट्स गाइड: बच्चों को वॉइस असिस्टेंट से साफ और छोटे वाक्य बोलना सिखाएं।",
+              bn: "💡 প্যারেন্টস গাইড: ভয়েস অ্যাসিস্ট্যান্টের সাথে স্পষ্ট ও ছোট বাক্যে কথা বলার অভ্যাস করান।"
+            },
+            roman: { t: "Ch 5: AI Sunta aur Bolta Kaise Hai?", d: "Jab hum mic mein bolte hain, AI hamari aawaz ko shabdon mein badalta hai aur speaker se jawab sunata hai.", f: ["Mic Sune", "Matlab Samjhe", "Speaker Bole"] },
+            en: { t: "Ch 5: How AI Hears & Speaks", d: "When you speak into a mic, AI turns your voice into words and replies through the speaker.", f: ["Mic Listens", "Understands", "Speaker Talks"] },
+            hi: { t: "अध्याय 5: AI सुनता और बोलता कैसे है?", d: "जब हम माइक में बोलते हैं, AI आवाज़ को शब्दों में बदलता है और स्पीकर से जवाब सुनाता है।", f: ["माइक सुने", "मतलब समझे", "स्पीकर बोले"] },
+            bn: { t: "অধ্যায় ৫: AI শোনে ও বলে কীভাবে?", d: "মাইকে কথা বললে AI তা শব্দে বদলে বোঝে এবং স্পিকার দিয়ে উত্তর শোনায়।", f: ["মাইক শোনে", "অর্থ বোঝে", "স্পিকার বলে"] }
+          },
+          {
+            id: 6, icons: ["🔁", "🌟", "❓"],
+            tip: {
+              roman: "💡 Parents Guide: App ke Game tab mein 'Pattern Finder' khela kar is concept ko mazedaar banayein.",
+              en: "💡 Parent Guide: Use the 'Pattern Finder' game in the Game tab to reinforce this lesson.",
+              hi: "💡 पेरेंट्स गाइड: Game टैब में 'Pattern Finder' गेम खेलाकर यह अध्याय पक्का कराएं।",
+              bn: "💡 প্যারেন্টস গাইড: Game ট্যাবের 'Pattern Finder' গেমটি খেলিয়ে এই অধ্যায়টি মজার করে তুলুন।"
+            },
+            roman: { t: "Ch 6: Pattern Dhoondhna", d: "Jaise Laal-Neela-Laal-Neela ke baad Laal aata hai, waise hi AI purani cheezein dekh kar aage kya hoga andaza lagata hai.", f: ["Sequence", "Rule Pakde", "Agla Andaza"] },
+            en: { t: "Ch 6: Finding Patterns", d: "Just like Red-Blue-Red-Blue is followed by Red, AI finds patterns to predict what comes next.", f: ["Sequence", "Finds Rule", "Next Guess"] },
+            hi: { t: "अध्याय 6: पैटर्न ढूँढना", d: "जैसे लाल-नीला-लाल-नीला के बाद लाल आता है, वैसे ही AI पैटर्न देखकर अगला अंदाज़ा लगाता है।", f: ["क्रम देखे", "नियम पकड़े", "अगला अंदाज़ा"] },
+            bn: { t: "অধ্যায় ৬: প্যাটার্ন খোঁজা", d: "লাল-নীল-লাল-নীলের পর যেমন লাল আসে, AI-ও তেমন প্যাটার্ন বুঝে পরেরটা অনুমান করে।", f: ["ক্রম দেখে", "নিয়ম বোঝে", "পরের অনুমান"] }
+          }
+        ]
+      },
+      {
+        id: 'p3', num: '3',
+        title: { roman: "Part 3: Prompt & Daily Life AI", en: "Part 3: Prompts & Daily Life", hi: "पार्ट 3: प्रॉम्प्ट और रोज़मर्रा में AI", bn: "পার্ট ৩: প্রম্পট ও দৈনন্দিন জীবনে AI" },
+        meta: { roman: "Chapters 7 – 8", en: "Chapters 7 – 8", hi: "अध्याय 7 – 8", bn: "অধ্যায় ৭ – ৮" },
+        chapters: [
+          {
+            id: 7, icons: ["✍️", "✨", "🖼️"],
+            tip: {
+              roman: "💡 Parents Guide: AI ko Google search ki tarah sirf 1-2 shabd na dein; seedha aur poora sawaal (Prompt) likhna seekhein.",
+              en: "💡 Parent Guide: Unlike search engines, AI gives far better answers when given clear, complete prompts.",
+              hi: "💡 पेरेंट्स गाइड: AI को सिर्फ 1-2 शब्द नहीं, बल्कि साफ और पूरा सवाल (प्रॉम्प्ट) देना सिखाएं।",
+              bn: "💡 প্যারেন্টস গাইড: AI-কে শুধু ১-২টি শব্দ না দিয়ে স্পষ্ট ও পূর্ণ প্রশ্ন (প্রম্পট) করা শেখান।"
+            },
+            roman: { t: "Ch 7: Prompt — Sahi Sawal Kaise Poochein", d: "Jitna saaf aur seedha sawaal (Prompt) aap likhte hain, AI utna hi behtar jawab ya tasveer bana kar deta hai.", f: ["Saaf Sawal", "AI Sochta Hai", "Best Result"] },
+            en: { t: "Ch 7: Prompts — Asking AI Well", d: "The clearer your question (Prompt) is, the better answer or picture AI creates for you.", f: ["Clear Prompt", "AI Thinks", "Best Result"] },
+            hi: { t: "अध्याय 7: प्रॉम्प्ट (सही सवाल)", d: "आप जितना साफ और सीधा सवाल (प्रॉम्प्ट) पूछते हैं, AI उतना ही अच्छा जवाब या चित्र बनाता है।", f: ["साफ सवाल", "AI सोचता है", "बेहतर नतीजा"] },
+            bn: { t: "অধ্যায় ৭: প্রম্পট (সঠিক প্রশ্ন করা)", d: "আপনি যত পরিষ্কারভাবে প্রশ্ন করবেন, AI তত সুন্দর উত্তর বা ছবি বানিয়ে দেবে।", f: ["পরিষ্কার প্রশ্ন", "AI ভাবে", "সেরা ফলাফল"] }
+          },
+          {
+            id: 8, icons: ["📱", "🏥", "🗺️"],
+            tip: {
+              roman: "💡 Parents Guide: Roz ke kaamo mein AI ka sahi upyog dikhayein, jaise padhai mein madad ya rasta dhoondhna.",
+              en: "💡 Parent Guide: Highlight helpful, everyday uses of AI like maps, translation, and tutoring.",
+              hi: "💡 पेरेंट्स गाइड: रोज़मर्रा के कामों में AI का सही उपयोग दिखाएं, जैसे मैप और पढ़ाई में मदद।",
+              bn: "💡 প্যারেন্টস গাইড: দৈনন্দিন কাজে AI-এর ভালো ব্যবহার দেখান, যেমন ম্যাপ ও পড়াশোনায় সাহায্য।"
+            },
+            roman: { t: "Ch 8: Hamari Roz ki Zindagi mein AI", d: "Map par rasta dikhana, doctor ki madad karna, aur bacchon ko padhana—har jagah AI kaam aa raha hai.", f: ["Maps & Travel", "Health Help", "Padhai"] },
+            en: { t: "Ch 8: AI in Daily Life", d: "From showing directions on maps to helping doctors and teachers, AI helps us every day.", f: ["Maps & Travel", "Health Help", "Learning"] },
+            hi: { t: "अध्याय 8: रोज़ की ज़िंदगी में AI", d: "मैप पर रास्ता दिखाना, डॉक्टर की मदद करना और बच्चों को पढ़ाना—हर जगह AI काम आता है।", f: ["मैप और सफर", "सेहत में मदद", "पढ़ाई"] },
+            bn: { t: "অধ্যায় ৮: দৈনন্দিন জীবনে AI", d: "ম্যাপে পথ দেখানো, ডাক্তারদের সাহায্য করা ও পড়াশোনায়—সব জায়গাতেই AI কাজ করছে।", f: ["ম্যাপ ও ভ্রমণ", "স্বাস্থ্য সেবা", "পড়াশোনা"] }
+          }
+        ]
+      },
+      {
+        id: 'p4', num: '4',
+        title: { roman: "Part 4: Safe AI & Bhavishya", en: "Part 4: Safe AI & Future", hi: "पार्ट 4: सुरक्षित AI और भविष्य", bn: "পার্ট ৪: নিরাপদ AI ও ভবিষ্যৎ" },
+        meta: { roman: "Chapters 9 – 10", en: "Chapters 9 – 10", hi: "अध्याय 9 – 10", bn: "অধ্যায় ৯ – ১০" },
+        chapters: [
+          {
+            id: 9, icons: ["🛡️", "👨‍👩‍👧", "🔒"],
+            tip: {
+              roman: "💡 Parents Guide: Ghar mein 'AI Safety Rule' banayein: Password, OTP aur address kabhi online share na karein.",
+              en: "💡 Parent Guide: Set a family rule—never share passwords, OTPs, or home addresses with any AI app.",
+              hi: "💡 पेरेंट्स गाइड: घर में नियम बनाएं—पासवर्ड, OTP और पता किसी भी ऐप में कभी न डालें।",
+              bn: "💡 প্যারেন্টস গাইড: বাড়িতে নিয়ম করুন—পাসওয়ার্ড, OTP ও ঠিকানা কখনো কোনো অ্যাপে দেবেন না।"
+            },
+            roman: { t: "Ch 9: Safe AI — Zaroori Niyam", d: "Apna naam, address ya password kabhi kisi anjaan app ko na batayein. AI ka istemal hamesha badon ke saath karein.", f: ["Privacy Rakho", "Sach Check Karo", "Badon ki Madad"] },
+            en: { t: "Ch 9: Safe AI Rules", d: "Never share your password or home address online. Always use AI safely with parents or teachers.", f: ["Stay Private", "Double Check", "Ask Elders"] },
+            hi: { t: "अध्याय 9: सुरक्षित AI के नियम", d: "अपना पता या पासवर्ड किसी अनजान ऐप को कभी न बताएं। AI का उपयोग हमेशा बड़ों के साथ करें।", f: ["निजता रखें", "सच्चाई जांचें", "बड़ों की मदद"] },
+            bn: { t: "অধ্যায় ৯: নিরাপদ AI-এর নিয়ম", d: "নিজের ঠিকানা বা পাসওয়ার্ড কখনো অজানা অ্যাপে দেবেন না। বড়দের সাথে নিরাপদে AI ব্যবহার করুন।", f: ["গোপনীয়তা", "সত্য যাচাই", "বড়দের সাহায্য"] }
+          },
+          {
+            id: 10, icons: ["🚀", "🎨", "🌟"],
+            tip: {
+              roman: "💡 Parents Guide: Bacche ko sirf phone chalane wala nahi, balki naye ideas sochne wala 'Creator' banne ke liye protsahit karein.",
+              en: "💡 Parent Guide: Encourage your child to be a creative builder and thinker alongside technology.",
+              hi: "💡 पेरेंट्स गाइड: बच्चे को सिर्फ दर्शक नहीं, बल्कि नए आइडिया सोचने वाला क्रिएटर बनने के लिए प्रेरित करें।",
+              bn: "💡 প্যারেন্টস গাইড: বাচ্চাকে শুধু ব্যবহারকারী নয়, নতুন কিছু তৈরি করার ক্রিয়েটর হতে উৎসাহিত করুন।"
+            },
+            roman: { t: "Ch 10: Future & Hamara Hello Robo", d: "Aane wale samay mein robots aur AI hamare dost ban kar safaai, kheti aur nayi cheezein banane mein madad karenge!", f: ["Naye Ideas", "Smart Dost", "Ujjwal Kal"] },
+            en: { t: "Ch 10: The Future with Robots", d: "In the future, helpful robots and AI will work alongside humans in farming, cleaning, and inventing new things!", f: ["New Ideas", "Smart Friend", "Bright Future"] },
+            hi: { t: "अध्याय 10: भविष्य और Hello Robo", d: "आने वाले समय में रोबोट और AI हमारे दोस्त बनकर खेती, सफाई और नई खोजों में मदद करेंगे!", f: ["नए विचार", "स्मार्ट दोस्त", "उज्ज्वल भविष्य"] },
+            bn: { t: "অধ্যায় ১০: ভবিষ্যৎ ও Hello Robo", d: "আগামী দিনে রোবট ও AI আমাদের বন্ধু হয়ে চাষাবাদ, পরিচ্ছন্নতা ও নতুন উদ্ভাবনে সাহায্য করবে!", f: ["নতুন ধারণা", "স্মার্ট বন্ধু", "উজ্জ্বল ভবিষ্যৎ"] }
+          }
+        ]
+      }
+    ];
+
     const robotParts = [
       { icon: "🧠", roman: ["CPU (Brain)", "Robot ka dimag jo sochta hai."], en: ["CPU (Brain)", "The robot's thinking brain."], hi: ["CPU (दिमाग)", "रोबोट का दिमाग जो सोचता है।"], bn: ["CPU (মস্তিষ্ক)", "রোবটের ভাবার মস্তিষ্ক।"] },
-      { icon: "👀", roman: ["Camera (Eyes)", "Cheezon ko dekhne aur pehchanne ke liye."], en: ["Camera (Eyes)", "Helps the robot see objects."], hi: ["कैमरा (आँखें)", "चीज़ों को देखने और पहचानने के लिए।"], bn: ["ক্যামেরা (চোখ)", "জিনিস দেখতে ও চিনতে সাহায্য করে।"] },
-      { icon: "🎙️", roman: ["Mic (Ears)", "Hamari aawaz sunne ke liye."], en: ["Mic (Ears)", "Listens to your voice."], hi: ["माइक (कान)", "हमारी आवाज़ सुनने के लिए।"], bn: ["মাইক (কান)", "আমাদের কথা শোনার জন্য।"] },
-      { icon: "🔊", roman: ["Speaker (Mouth)", "Jawab bol kar sunane ke liye."], en: ["Speaker (Mouth)", "Speaks answers out loud."], hi: ["स्पीकर (मुँह)", "बोलकर जवाब सुनाने के लिए।"], bn: ["স্পিকার (মুখ)", "কথা বলে উত্তর শোনানোর জন্য।"] },
-      { icon: "🔋", roman: ["Battery (Food)", "Robot ko kaam karne ki power deti hai."], en: ["Battery (Power)", "Gives energy to the robot."], hi: ["बैटरी (ऊर्जा)", "रोबोट को काम करने की शक्ति देती है।"], bn: ["ব্যাটারি (শক্তি)", "রোবটকে চলার শক্তি দেয়।"] },
-      { icon: "🦾", roman: ["Motor (Muscles)", "Hath-pair hilane ke liye."], en: ["Motor (Muscles)", "Moves arms and wheels."], hi: ["मोटर (मांसपेशी)", "हाथ-पैर और पहिए घुमाने के लिए।"], bn: ["মোটর (পেশী)", "হাত-পা ও চাকা ঘোরাতে সাহায্য করে।"] },
-      { icon: "📡", roman: ["Sensor (Skin)", "Doori aur takkar ko mehsoos karta hai."], en: ["Sensor (Touch)", "Detects distance and obstacles."], hi: ["सेंसर (स्पर्श)", "दूरी और रुकावट महसूस करता है।"], bn: ["সেন্সর (অনুভূতি)", "দূরত্ব ও বাধা বুঝতে পারে।"] },
-      { icon: "🛞", roman: ["Wheels (Legs)", "Aage-peeche chalne ke liye."], en: ["Wheels (Legs)", "Helps the robot move around."], hi: ["पहिए (पैर)", "आगे-पीछे चलने के लिए।"], bn: ["চাকা (পা)", "এদিক-ওদিক চলার জন্য।"] },
-      { icon: "💾", roman: ["Memory (Store)", "Photos aur baatein yaad rakhta hai."], en: ["Memory (Storage)", "Remembers facts and photos."], hi: ["मेमोरी (याददाश्त)", "फोटो और बातें याद रखता है।"], bn: ["মেমোরি (স্মৃতি)", "ছবি ও তথ্য মনে রাখে।"] },
-      { icon: "🛡️", roman: ["Body Frame", "Andar ke parts ko surakshit rakhta hai."], en: ["Body Frame", "Protects all inside parts."], hi: ["बॉडी फ्रेम", "अंदर के हिस्सों को सुरक्षित रखता है।"], bn: ["বডি ফ্রেম", "ভেতরের অংশগুলোকে সুরক্ষিত রাখে।"] }
+      { icon: "👀", roman: ["Camera (Eyes)", "Cheezon ko dekhne ke liye."], en: ["Camera (Eyes)", "Helps the robot see."], hi: ["कैमरा (आँखें)", "चीज़ों को देखने के लिए।"], bn: ["ক্যামেরা (চোখ)", "জিনিস দেখার জন্য।"] },
+      { icon: "🎙️", roman: ["Mic (Ears)", "Hamari aawaz sunne ke liye."], en: ["Mic (Ears)", "Listens to your voice."], hi: ["माइक (कान)", "आवाज़ सुनने के लिए।"], bn: ["মাইক (কান)", "কথা শোনার জন্য।"] },
+      { icon: "🔊", roman: ["Speaker (Mouth)", "Bol kar jawab dene ke liye."], en: ["Speaker (Mouth)", "Speaks answers out loud."], hi: ["स्पीकर (मुँह)", "बोलकर जवाब सुनाने के लिए।"], bn: ["স্পিকার (মুখ)", "বলে উত্তর শোনানোর জন্য।"] },
+      { icon: "🔋", roman: ["Battery (Power)", "Kaam karne ki energy deti hai."], en: ["Battery (Power)", "Gives energy to run."], hi: ["बैटरी (ऊर्जा)", "काम करने की शक्ति देती है।"], bn: ["ব্যাটারি (শক্তি)", "চলার শক্তি দেয়।"] },
+      { icon: "🦾", roman: ["Motor (Muscles)", "Hath-pair hilane ke liye."], en: ["Motor (Muscles)", "Moves arms and wheels."], hi: ["मोटर (मांसपेशी)", "हाथ-पैर घुमाने के लिए।"], bn: ["মোটর (পেশী)", "হাত-পা ঘোরানোর জন্য।"] },
+      { icon: "📡", roman: ["Sensor (Skin)", "Doori aur takkar samajhta hai."], en: ["Sensor (Touch)", "Detects obstacles."], hi: ["सेंसर (स्पर्श)", "दूरी व रुकावट समझता है।"], bn: ["সেন্সর (অনুভূতি)", "দূরত্ব ও বাধা বোঝে।"] },
+      { icon: "🛞", roman: ["Wheels (Legs)", "Aage-peeche chalne ke liye."], en: ["Wheels (Legs)", "Helps it move around."], hi: ["पहिए (पैर)", "चलने के लिए।"], bn: ["চাকা (পা)", "চলাফেরার জন্য।"] },
+      { icon: "💾", roman: ["Memory (Store)", "Photos aur baatein yaad rakhta hai."], en: ["Memory (Store)", "Remembers photos & facts."], hi: ["मेमोरी (याददाश्त)", "जानकारी याद रखता है।"], bn: ["মেমোরি (স্মৃতি)", "তথ্য মনে রাখে।"] },
+      { icon: "🛡️", roman: ["Body Frame", "Andar ke parts bachata hai."], en: ["Body Frame", "Protects inside parts."], hi: ["बॉडी फ्रेम", "अंदर के हिस्से बचाता है।"], bn: ["বডি ফ্রেম", "ভেতরের অংশ রক্ষা করে।"] }
     ];
+
+    function togglePart(id) { document.getElementById(id)?.classList.toggle('open'); }
+    function toggleChapter(id) { document.getElementById(id)?.classList.toggle('open'); }
+
+    function toggleDone(chId, btn) {
+      if (completed.includes(chId)) completed = completed.filter(x => x !== chId);
+      else { completed.push(chId); addStar(1); }
+      localStorage.setItem('hello_robo_done_ch', JSON.stringify(completed));
+      updateProgress();
+      const t = ui[currentLang];
+      btn.classList.toggle('completed', completed.includes(chId));
+      btn.textContent = completed.includes(chId) ? t.done : t.markDone;
+      const dot = document.getElementById('dot-' + chId);
+      if (dot) dot.textContent = completed.includes(chId) ? '✅' : '📘';
+    }
+
+    function updateProgress() {
+      const count = completed.length;
+      document.getElementById('progText').textContent = `${count} / 10`;
+      document.getElementById('progFill').style.width = `${(count / 10) * 100}%`;
+    }
 
     function setLang(lang, btn) {
       currentLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      renderText();
+      renderAll();
     }
 
-    function renderText() {
-      const t = i18n[currentLang];
-      document.getElementById('subtitleText').textContent = t.subtitle;
-      document.getElementById('heroTitle').textContent = t.heroTitle;
-      document.getElementById('heroDesc').textContent = t.heroDesc;
+    function renderAll() {
+      const t = ui[currentLang];
+      const isParent = currentMode === 'parents';
+      document.getElementById('subtitleText').textContent = isParent ? t.parSub : t.kidsSub;
+      document.getElementById('heroTitle').textContent = isParent ? t.parHeroT : t.kidsHeroT;
+      document.getElementById('heroDesc').textContent = isParent ? t.parHeroD : t.kidsHeroD;
       document.getElementById('listenLabel').textContent = t.listen;
-      document.getElementById('ch1Chip').textContent = t.ch1Chip;
-      document.getElementById('ch1Title').textContent = t.ch1Title;
-      document.getElementById('ch1Desc').textContent = t.ch1Desc;
-      document.getElementById('flow1').textContent = t.flow[0];
-      document.getElementById('flow2').textContent = t.flow[1];
-      document.getElementById('flow3').textContent = t.flow[2];
-      document.getElementById('ch2Chip').textContent = t.ch2Chip;
-      document.getElementById('ch2Title').textContent = t.ch2Title;
-      document.getElementById('ch2Sub').textContent = t.ch2Sub;
+      document.getElementById('progLabel').textContent = t.progLabel;
+      document.getElementById('partsTitle').textContent = t.partsTitle;
+      document.getElementById('partsSub').textContent = t.partsSub;
       document.getElementById('slateTitle').textContent = t.slateTitle;
       document.getElementById('slateDesc').textContent = t.slateDesc;
+      document.getElementById('swipeHint').textContent = t.swipeHint;
       document.getElementById('navSeekho').textContent = t.nav[0];
       document.getElementById('navQuiz').textContent = t.nav[1];
       document.getElementById('navSlate').textContent = t.nav[2];
       document.getElementById('navGame').textContent = t.nav[3];
 
-      const grid = document.getElementById('partsGrid');
-      grid.innerHTML = robotParts.map((p, idx) => `
+      const container = document.getElementById('bookContainer');
+      container.innerHTML = bookParts.map((part, pIdx) => {
+        const isFirstPartOpen = pIdx === 0 ? 'open' : '';
+        const chHtml = part.chapters.map((ch, cIdx) => {
+          const c = ch[currentLang];
+          const isDone = completed.includes(ch.id);
+          const isFirstChOpen = (pIdx === 0 && cIdx === 0) ? 'open' : '';
+          const tipHtml = isParent ? `<div class="parent-tip">${ch.tip[currentLang]}</div>` : '';
+          const speechText = (isParent ? ch.tip[currentLang] + ' ' : '') + c.t + '. ' + c.d;
+          const safeSpeech = speechText.replace(/'/g, "\\'").replace(/💡/g, '');
+          return `
+            <div class="chapter-acc ${isFirstChOpen}" id="ch-acc-${ch.id}">
+              <button class="chapter-btn" onclick="toggleChapter('ch-acc-${ch.id}')">
+                <div class="chapter-btn-left">
+                  <span class="ch-dot" id="dot-${ch.id}">${isDone ? '✅' : '📘'}</span>
+                  <span>${c.t}</span>
+                </div>
+                <span class="ch-chevron">▼</span>
+              </button>
+              <div class="chapter-content">
+                <p class="chapter-desc">${c.d}</p>
+                ${tipHtml}
+                <div class="diagram-box">
+                  <div class="diag-node"><span>${ch.icons[0]}</span>${c.f[0]}</div>
+                  <div class="diag-arrow">➔</div>
+                  <div class="diag-node"><span>${ch.icons[1]}</span>${c.f[1]}</div>
+                  <div class="diag-arrow">➔</div>
+                  <div class="diag-node"><span>${ch.icons[2]}</span>${c.f[2]}</div>
+                </div>
+                <div class="ch-actions">
+                  <button class="speak-btn" onclick="speakText('${safeSpeech}')">🔊 ${t.listen}</button>
+                  <button class="done-btn ${isDone ? 'completed' : ''}" onclick="toggleDone(${ch.id}, this)">${isDone ? t.done : t.markDone}</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="part-accordion ${isFirstPartOpen}" id="part-${part.id}">
+            <button class="part-header" onclick="togglePart('part-${part.id}')">
+              <div class="part-header-left">
+                <div class="part-num-badge">${part.num}</div>
+                <div>
+                  <div class="part-title-text">${part.title[currentLang]}</div>
+                  <div class="part-meta-text">${part.meta[currentLang]}</div>
+                </div>
+              </div>
+              <span class="chevron">▼</span>
+            </button>
+            <div class="part-body">${chHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('partsGrid').innerHTML = robotParts.map((p, idx) => `
         <div class="part-card" onclick="speakText('${p[currentLang][0]}. ${p[currentLang][1]}')">
           <div class="part-icon">${p.icon}</div>
           <div class="part-title">${idx + 1}. ${p[currentLang][0]}</div>
           <div class="part-desc">${p[currentLang][1]}</div>
         </div>
       `).join('');
+
+      updateProgress();
     }
 
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = i18n[currentLang].speechCode;
+      u.lang = ui[currentLang].speechCode;
       u.rate = 0.95;
       window.speechSynthesis.speak(u);
     }
 
     function speakCurrentHero() {
-      const t = i18n[currentLang];
-      speakText(t.heroTitle.replace('🤖','') + ' ' + t.heroDesc);
+      const t = ui[currentLang];
+      const text = currentMode === 'parents' ? (t.parHeroT + ' ' + t.parHeroD) : (t.kidsHeroT + ' ' + t.kidsHeroD);
+      speakText(text.replace(/🤖|👨‍👩‍👧/g, ''));
     }
 
     function switchTab(id, btn) {
@@ -678,12 +1135,14 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (id === 'slate') resizeSlate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     const quizData = [
       { q: "Robot ki aankhein kaun sa part hota hai?", opts: ["Camera 👀", "Battery 🔋", "Wheels 🛞"], ans: 0 },
       { q: "Robot ka dimag (brain) kise kehte hain?", opts: ["Speaker 🔊", "CPU 🧠", "Body 🛡️"], ans: 1 },
-      { q: "AI kaise seekhta hai?", opts: ["So kar", "Photos aur Data se 📊", "Paani peekar"], ans: 1 }
+      { q: "AI kaise seekhta hai?", opts: ["So kar", "Photos aur Data se 📊", "Paani peekar"], ans: 1 },
+      { q: "AI se saaf sawal poochhne ko kya kehte hain?", opts: ["Prompt ✍️", "Battery 🔋", "Wheel 🛞"], ans: 0 }
     ];
     let qIdx = 0;
 
@@ -692,10 +1151,8 @@
       document.getElementById('quizQuestion').textContent = (qIdx + 1) + ". " + item.q;
       document.getElementById('quizFeedback').textContent = '';
       document.getElementById('nextQuizBtn').style.display = 'none';
-      const box = document.getElementById('quizOptions');
-      box.innerHTML = item.opts.map((o, i) => `<button class="quiz-option" onclick="answerQuiz(${i}, this)">${o}</button>`).join('');
+      document.getElementById('quizOptions').innerHTML = item.opts.map((o, i) => `<button class="quiz-option" onclick="answerQuiz(${i}, this)">${o}</button>`).join('');
     }
-
     function answerQuiz(i, btn) {
       const item = quizData[qIdx];
       document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
@@ -709,11 +1166,7 @@
       }
       document.getElementById('nextQuizBtn').style.display = 'inline-block';
     }
-
-    function nextQuiz() {
-      qIdx = (qIdx + 1) % quizData.length;
-      loadQuiz();
-    }
+    function nextQuiz() { qIdx = (qIdx + 1) % quizData.length; loadQuiz(); }
 
     const canvas = document.getElementById('slateCanvas');
     const ctx = canvas.getContext('2d');
@@ -727,16 +1180,13 @@
       ctx.lineCap = 'round';
       ctx.strokeStyle = brushColor;
     }
-
     function setBrush(c) { brushColor = c; ctx.strokeStyle = c; }
     function clearSlate() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
-
     function getPos(e) {
       const r = canvas.getBoundingClientRect();
       const touch = e.touches ? e.touches[0] : e;
       return { x: touch.clientX - r.left, y: touch.clientY - r.top };
     }
-
     canvas.addEventListener('pointerdown', (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
     canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
     window.addEventListener('pointerup', () => drawing = false);
@@ -844,7 +1294,7 @@
       });
     }
 
-    renderText();
+    renderAll();
     loadQuiz();
     loadSort();
     initMemory();
